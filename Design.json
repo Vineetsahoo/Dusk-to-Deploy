@@ -1,0 +1,734 @@
+{
+    "designSystem": {
+      "projectName": "Madison Portfolio",
+      "designStyle": "Modern Minimalist Personal Brand",
+      "version": "1.0.0",
+      
+      "colorPalette": {
+        "primary": {
+          "black": "#000000",
+          "description": "Primary background, used for hero section left panel and high-contrast areas",
+          "applications": [
+            "Hero section left panel background",
+            "Primary typography (headings)",
+            "Navigation hover states",
+            "High-emphasis UI elements"
+          ]
+        },
+        "secondary": {
+          "cream": "#F5F1E8",
+          "description": "Warm neutral background, used for right panel and content areas",
+          "applications": [
+            "Hero section right panel background",
+            "Card backgrounds",
+            "Content section backgrounds",
+            "Secondary surface areas"
+          ]
+        },
+        "accent": {
+          "orange": {
+            "primary": "#FF6B35",
+            "light": "#FF8C61",
+            "description": "Primary accent color for CTAs and highlights",
+            "applications": [
+              "Primary button backgrounds",
+              "Status indicator dot",
+              "Interactive element highlights",
+              "Brand accent touches"
+            ]
+          },
+          "coral": "#FF7A5C",
+          "peach": "#FFB199"
+        },
+        "gradients": {
+          "warmOrange": {
+            "type": "linear",
+            "angle": "135deg",
+            "colors": [
+              {"color": "#FF6B35", "position": "0%"},
+              {"color": "#FF8C61", "position": "100%"}
+            ],
+            "applications": [
+              "Device screens in mockups",
+              "Interactive dashboard elements",
+              "Featured project thumbnails"
+            ]
+          },
+          "sunsetGlow": {
+            "type": "linear",
+            "angle": "180deg",
+            "colors": [
+              {"color": "#FFA07A", "position": "0%"},
+              {"color": "#FF6B35", "position": "50%"},
+              {"color": "#FF8C61", "position": "100%"}
+            ],
+            "applications": [
+              "Workstation image overlays",
+              "Hero background accents"
+            ]
+          }
+        },
+        "text": {
+          "primary": "#000000",
+          "secondary": "#1A1A1A",
+          "tertiary": "#4A4A4A",
+          "muted": "#6B6B6B",
+          "inverse": "#FFFFFF",
+          "hierarchy": {
+            "h1": {"color": "#000000", "weight": 700},
+            "h2": {"color": "#000000", "weight": 700},
+            "h3": {"color": "#000000", "weight": 600},
+            "body": {"color": "#1A1A1A", "weight": 400},
+            "caption": {"color": "#6B6B6B", "weight": 400},
+            "label": {"color": "#4A4A4A", "weight": 500}
+          }
+        },
+        "ui": {
+          "border": {
+            "default": "#E5E5E5",
+            "light": "#F0F0F0",
+            "medium": "#D1D1D1"
+          },
+          "divider": "#E8E8E8",
+          "shadow": {
+            "light": "rgba(0, 0, 0, 0.08)",
+            "medium": "rgba(0, 0, 0, 0.12)",
+            "heavy": "rgba(0, 0, 0, 0.16)"
+          }
+        }
+      },
+  
+      "typography": {
+        "fontFamilies": {
+          "primary": {
+            "name": "Custom Serif",
+            "fallback": "'Playfair Display', 'Georgia', serif",
+            "usage": "Hero headlines, large display text",
+            "characteristics": "Elegant, high-contrast serif"
+          },
+          "secondary": {
+            "name": "Sans Serif",
+            "fallback": "'Inter', 'Helvetica Neue', 'Arial', sans-serif",
+            "usage": "Body text, UI elements, navigation",
+            "characteristics": "Clean, modern, highly readable"
+          },
+          "display": {
+            "name": "Display Sans",
+            "fallback": "'Bebas Neue', 'Impact', sans-serif",
+            "usage": "Section headers, stats, emphasis text",
+            "characteristics": "Bold, condensed, high-impact"
+          }
+        },
+        "typeScale": {
+          "hero": {
+            "fontSize": "clamp(64px, 8vw, 120px)",
+            "lineHeight": "0.95",
+            "fontWeight": 400,
+            "letterSpacing": "-0.02em",
+            "fontFamily": "primary",
+            "usage": "Main hero 'Hey, I'm there' text",
+            "color": "#000000"
+          },
+          "h1": {
+            "fontSize": "clamp(48px, 6vw, 72px)",
+            "lineHeight": "1.1",
+            "fontWeight": 700,
+            "letterSpacing": "-0.01em",
+            "fontFamily": "display",
+            "usage": "'I AM MADISON' lockup",
+            "color": "#000000",
+            "textTransform": "uppercase"
+          },
+          "h2": {
+            "fontSize": "clamp(32px, 4vw, 48px)",
+            "lineHeight": "1.2",
+            "fontWeight": 700,
+            "letterSpacing": "0.02em",
+            "fontFamily": "display",
+            "usage": "Section headers like 'RECENT PROJECTS'",
+            "color": "#000000",
+            "textTransform": "uppercase"
+          },
+          "h3": {
+            "fontSize": "clamp(24px, 3vw, 36px)",
+            "lineHeight": "1.3",
+            "fontWeight": 700,
+            "letterSpacing": "0.01em",
+            "fontFamily": "display",
+            "usage": "Subsection headers",
+            "color": "#000000",
+            "textTransform": "uppercase"
+          },
+          "subtitle": {
+            "fontSize": "clamp(18px, 2vw, 24px)",
+            "lineHeight": "1.4",
+            "fontWeight": 600,
+            "letterSpacing": "0em",
+            "fontFamily": "secondary",
+            "usage": "'DIGITAL PRODUCT DESIGNER' subtitle",
+            "color": "#000000",
+            "textTransform": "uppercase"
+          },
+          "body": {
+            "fontSize": "16px",
+            "lineHeight": "1.6",
+            "fontWeight": 400,
+            "letterSpacing": "0em",
+            "fontFamily": "secondary",
+            "usage": "Paragraph text, descriptions",
+            "color": "#1A1A1A"
+          },
+          "bodySmall": {
+            "fontSize": "14px",
+            "lineHeight": "1.5",
+            "fontWeight": 400,
+            "letterSpacing": "0em",
+            "fontFamily": "secondary",
+            "usage": "Service descriptions, metadata",
+            "color": "#4A4A4A"
+          },
+          "label": {
+            "fontSize": "14px",
+            "lineHeight": "1.4",
+            "fontWeight": 500,
+            "letterSpacing": "0.05em",
+            "fontFamily": "secondary",
+            "usage": "Button text, navigation, labels",
+            "color": "#000000",
+            "textTransform": "capitalize"
+          },
+          "caption": {
+            "fontSize": "12px",
+            "lineHeight": "1.4",
+            "fontWeight": 400,
+            "letterSpacing": "0.03em",
+            "fontFamily": "secondary",
+            "usage": "Timestamps, small notes",
+            "color": "#6B6B6B"
+          },
+          "stat": {
+            "fontSize": "clamp(36px, 5vw, 56px)",
+            "lineHeight": "1",
+            "fontWeight": 700,
+            "letterSpacing": "-0.01em",
+            "fontFamily": "display",
+            "usage": "Numbers like '89+', '18+'",
+            "color": "#000000"
+          }
+        }
+      },
+  
+      "spacing": {
+        "scale": "8px base",
+        "values": {
+          "xs": "4px",
+          "sm": "8px",
+          "md": "16px",
+          "lg": "24px",
+          "xl": "32px",
+          "2xl": "48px",
+          "3xl": "64px",
+          "4xl": "96px",
+          "5xl": "128px"
+        },
+        "componentSpacing": {
+          "navigationHeight": "80px",
+          "sectionPadding": {
+            "vertical": "clamp(64px, 10vh, 128px)",
+            "horizontal": "clamp(24px, 5vw, 80px)"
+          },
+          "cardGap": "24px",
+          "gridGap": "32px",
+          "contentMaxWidth": "1440px"
+        }
+      },
+  
+      "layout": {
+        "grid": {
+          "columns": 12,
+          "gap": "32px",
+          "gapMobile": "16px",
+          "maxWidth": "1440px",
+          "padding": {
+            "desktop": "80px",
+            "tablet": "48px",
+            "mobile": "24px"
+          }
+        },
+        "breakpoints": {
+          "xs": "320px",
+          "sm": "640px",
+          "md": "768px",
+          "lg": "1024px",
+          "xl": "1280px",
+          "2xl": "1440px"
+        },
+        "heroLayout": {
+          "type": "split-screen",
+          "leftPanel": {
+            "width": "55%",
+            "background": "#000000",
+            "textColor": "#FFFFFF",
+            "padding": "clamp(32px, 5vw, 80px)"
+          },
+          "rightPanel": {
+            "width": "45%",
+            "background": "#F5F1E8",
+            "textColor": "#000000",
+            "padding": "clamp(32px, 5vw, 80px)"
+          }
+        }
+      },
+  
+      "components": {
+        "navigation": {
+          "container": {
+            "background": "#FFFFFF",
+            "height": "80px",
+            "padding": "0 clamp(24px, 5vw, 80px)",
+            "position": "fixed",
+            "top": 0,
+            "zIndex": 1000,
+            "borderBottom": "1px solid #F0F0F0",
+            "backdropFilter": "blur(10px)",
+            "backgroundColor": "rgba(255, 255, 255, 0.95)"
+          },
+          "logo": {
+            "fontFamily": "primary",
+            "fontSize": "24px",
+            "fontWeight": 400,
+            "fontStyle": "italic",
+            "color": "#000000",
+            "letterSpacing": "0em"
+          },
+          "links": {
+            "default": {
+              "fontSize": "15px",
+              "fontWeight": 400,
+              "color": "#1A1A1A",
+              "letterSpacing": "0.01em",
+              "padding": "8px 16px",
+              "transition": "color 0.3s ease"
+            },
+            "hover": {
+              "color": "#FF6B35",
+              "transition": "color 0.3s ease"
+            },
+            "active": {
+              "color": "#000000",
+              "fontWeight": 500
+            }
+          },
+          "spacing": "32px"
+        },
+  
+        "buttons": {
+          "primary": {
+            "default": {
+              "background": "#000000",
+              "color": "#FFFFFF",
+              "padding": "16px 32px",
+              "borderRadius": "50px",
+              "fontSize": "15px",
+              "fontWeight": 500,
+              "letterSpacing": "0.02em",
+              "border": "none",
+              "transition": "all 0.3s ease",
+              "textTransform": "capitalize"
+            },
+            "hover": {
+              "background": "#1A1A1A",
+              "transform": "translateY(-2px)",
+              "boxShadow": "0 8px 20px rgba(0, 0, 0, 0.2)"
+            },
+            "active": {
+              "background": "#000000",
+              "transform": "translateY(0)",
+              "boxShadow": "0 4px 12px rgba(0, 0, 0, 0.15)"
+            },
+            "disabled": {
+              "background": "#E5E5E5",
+              "color": "#A0A0A0",
+              "cursor": "not-allowed",
+              "transform": "none"
+            }
+          },
+          "secondary": {
+            "default": {
+              "background": "transparent",
+              "color": "#000000",
+              "padding": "16px 32px",
+              "borderRadius": "50px",
+              "fontSize": "15px",
+              "fontWeight": 500,
+              "letterSpacing": "0.02em",
+              "border": "2px solid #000000",
+              "transition": "all 0.3s ease"
+            },
+            "hover": {
+              "background": "#000000",
+              "color": "#FFFFFF",
+              "transform": "translateY(-2px)"
+            },
+            "active": {
+              "background": "#1A1A1A",
+              "borderColor": "#1A1A1A",
+              "transform": "translateY(0)"
+            }
+          },
+          "text": {
+            "default": {
+              "background": "transparent",
+              "color": "#1A1A1A",
+              "padding": "8px 16px",
+              "border": "none",
+              "fontSize": "15px",
+              "fontWeight": 500,
+              "transition": "color 0.3s ease"
+            },
+            "hover": {
+              "color": "#FF6B35"
+            }
+          }
+        },
+  
+        "cards": {
+          "projectCard": {
+            "container": {
+              "background": "#FFFFFF",
+              "borderRadius": "16px",
+              "overflow": "hidden",
+              "boxShadow": "0 4px 24px rgba(0, 0, 0, 0.08)",
+              "transition": "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
+              "border": "1px solid #F0F0F0"
+            },
+            "hover": {
+              "transform": "translateY(-8px)",
+              "boxShadow": "0 12px 40px rgba(0, 0, 0, 0.12)"
+            },
+            "image": {
+              "aspectRatio": "4/3",
+              "objectFit": "cover",
+              "transition": "transform 0.4s ease"
+            },
+            "imageHover": {
+              "transform": "scale(1.05)"
+            },
+            "content": {
+              "padding": "24px",
+              "background": "#FFFFFF"
+            }
+          },
+          "serviceCard": {
+            "container": {
+              "background": "#FFFFFF",
+              "borderRadius": "12px",
+              "padding": "32px 24px",
+              "border": "1px solid #E8E8E8",
+              "transition": "all 0.3s ease"
+            },
+            "hover": {
+              "borderColor": "#FF6B35",
+              "boxShadow": "0 8px 24px rgba(255, 107, 53, 0.1)"
+            },
+            "number": {
+              "fontSize": "14px",
+              "fontWeight": 500,
+              "color": "#6B6B6B",
+              "marginBottom": "16px"
+            },
+            "title": {
+              "fontSize": "20px",
+              "fontWeight": 600,
+              "color": "#000000",
+              "marginBottom": "12px"
+            },
+            "description": {
+              "fontSize": "14px",
+              "lineHeight": "1.6",
+              "color": "#4A4A4A"
+            }
+          },
+          "statCard": {
+            "container": {
+              "background": "transparent",
+              "padding": "0",
+              "border": "none"
+            },
+            "number": {
+              "fontSize": "clamp(36px, 5vw, 56px)",
+              "fontWeight": 700,
+              "color": "#000000",
+              "lineHeight": "1",
+              "fontFamily": "display"
+            },
+            "label": {
+              "fontSize": "14px",
+              "fontWeight": 400,
+              "color": "#6B6B6B",
+              "marginTop": "8px",
+              "textTransform": "capitalize"
+            }
+          }
+        },
+  
+        "statusIndicator": {
+          "container": {
+            "display": "inline-flex",
+            "alignItems": "center",
+            "gap": "8px",
+            "padding": "8px 16px",
+            "background": "rgba(255, 107, 53, 0.1)",
+            "borderRadius": "24px"
+          },
+          "dot": {
+            "width": "8px",
+            "height": "8px",
+            "borderRadius": "50%",
+            "background": "#FF6B35",
+            "animation": "pulse 2s infinite"
+          },
+          "text": {
+            "fontSize": "14px",
+            "fontWeight": 500,
+            "color": "#000000",
+            "letterSpacing": "0.01em"
+          }
+        },
+  
+        "skillTag": {
+          "default": {
+            "background": "transparent",
+            "color": "#000000",
+            "padding": "6px 0",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "display": "flex",
+            "alignItems": "center",
+            "gap": "8px"
+          },
+          "bullet": {
+            "width": "4px",
+            "height": "4px",
+            "borderRadius": "50%",
+            "background": "#FF6B35",
+            "display": "inline-block"
+          }
+        },
+  
+        "timeline": {
+          "item": {
+            "display": "flex",
+            "gap": "24px",
+            "marginBottom": "32px"
+          },
+          "year": {
+            "fontSize": "16px",
+            "fontWeight": 600,
+            "color": "#000000",
+            "minWidth": "80px"
+          },
+          "content": {
+            "flex": 1
+          },
+          "title": {
+            "fontSize": "18px",
+            "fontWeight": 600,
+            "color": "#000000",
+            "marginBottom": "12px"
+          },
+          "skills": {
+            "display": "flex",
+            "flexWrap": "wrap",
+            "gap": "16px"
+          }
+        },
+  
+        "images": {
+          "mockup": {
+            "container": {
+              "position": "relative",
+              "borderRadius": "8px",
+              "overflow": "hidden"
+            },
+            "shadow": "0 20px 60px rgba(0, 0, 0, 0.15)",
+            "screens": {
+              "background": "linear-gradient(135deg, #FF6B35 0%, #FF8C61 100%)",
+              "borderRadius": "4px"
+            }
+          },
+          "workstation": {
+            "aspectRatio": "16/9",
+            "objectFit": "cover",
+            "borderRadius": "12px",
+            "boxShadow": "0 8px 32px rgba(0, 0, 0, 0.12)"
+          }
+        }
+      },
+  
+      "effects": {
+        "shadows": {
+          "sm": "0 2px 8px rgba(0, 0, 0, 0.06)",
+          "md": "0 4px 16px rgba(0, 0, 0, 0.08)",
+          "lg": "0 8px 24px rgba(0, 0, 0, 0.1)",
+          "xl": "0 12px 40px rgba(0, 0, 0, 0.12)",
+          "2xl": "0 20px 60px rgba(0, 0, 0, 0.15)",
+          "card": "0 4px 24px rgba(0, 0, 0, 0.08)",
+          "cardHover": "0 12px 40px rgba(0, 0, 0, 0.12)",
+          "button": "0 4px 12px rgba(0, 0, 0, 0.15)",
+          "buttonHover": "0 8px 20px rgba(0, 0, 0, 0.2)",
+          "accent": "0 8px 24px rgba(255, 107, 53, 0.2)"
+        },
+        "borderRadius": {
+          "xs": "4px",
+          "sm": "8px",
+          "md": "12px",
+          "lg": "16px",
+          "xl": "24px",
+          "full": "9999px",
+          "applications": {
+            "buttons": "50px",
+            "cards": "12px-16px",
+            "projectCards": "16px",
+            "serviceCards": "12px",
+            "images": "8px-12px",
+            "statusIndicator": "24px"
+          }
+        },
+        "transitions": {
+          "fast": "0.15s ease",
+          "default": "0.3s ease",
+          "slow": "0.4s cubic-bezier(0.4, 0, 0.2, 1)",
+          "spring": "0.5s cubic-bezier(0.34, 1.56, 0.64, 1)",
+          "applications": {
+            "colorChange": "color 0.3s ease",
+            "transform": "transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
+            "all": "all 0.3s ease",
+            "shadow": "box-shadow 0.3s ease"
+          }
+        },
+        "animations": {
+          "pulse": {
+            "keyframes": {
+              "0%": {"opacity": 1},
+              "50%": {"opacity": 0.5},
+              "100%": {"opacity": 1}
+            },
+            "duration": "2s",
+            "iterationCount": "infinite",
+            "application": "Status indicator dot"
+          },
+          "slideUp": {
+            "keyframes": {
+              "0%": {"transform": "translateY(20px)", "opacity": 0},
+              "100%": {"transform": "translateY(0)", "opacity": 1}
+            },
+            "duration": "0.6s",
+            "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+          },
+          "fadeIn": {
+            "keyframes": {
+              "0%": {"opacity": 0},
+              "100%": {"opacity": 1}
+            },
+            "duration": "0.4s",
+            "easing": "ease"
+          }
+        }
+      },
+  
+      "patterns": {
+        "heroSection": {
+          "layout": "split-screen",
+          "leftPanel": {
+            "background": "#000000",
+            "content": ["Large serif headline", "Body text", "Status indicator"],
+            "textColor": "#FFFFFF",
+            "alignment": "left",
+            "justifyContent": "center"
+          },
+          "rightPanel": {
+            "background": "#F5F1E8",
+            "content": ["Portrait image", "Name lockup", "Job title"],
+            "textColor": "#000000",
+            "alignment": "center"
+          }
+        },
+        "sectionHeader": {
+          "textTransform": "uppercase",
+          "fontSize": "clamp(32px, 4vw, 48px)",
+          "fontWeight": 700,
+          "letterSpacing": "0.02em",
+          "marginBottom": "48px",
+          "textAlign": "center"
+        },
+        "statsDisplay": {
+          "layout": "horizontal-grid",
+          "gap": "48px",
+          "numberStyle": "display",
+          "labelStyle": "caption",
+          "alignment": "left"
+        },
+        "skillsList": {
+          "layout": "bulleted-list",
+          "bulletColor": "#FF6B35",
+          "bulletSize": "4px",
+          "gap": "16px",
+          "fontSize": "14px"
+        }
+      },
+  
+      "responsiveBehavior": {
+        "navigation": {
+          "desktop": "horizontal-menu",
+          "mobile": "hamburger-menu",
+          "breakpoint": "768px"
+        },
+        "heroSection": {
+          "desktop": "split-screen-55-45",
+          "tablet": "stacked-layout",
+          "mobile": "stacked-layout",
+          "breakpoint": "1024px"
+        },
+        "projectGrid": {
+          "desktop": "2-column",
+          "tablet": "2-column",
+          "mobile": "1-column",
+          "breakpoints": {
+            "tablet": "768px",
+            "mobile": "640px"
+          }
+        },
+        "typography": {
+          "scaleMethod": "clamp",
+          "minViewport": "320px",
+          "maxViewport": "1440px"
+        }
+      },
+  
+      "accessibility": {
+        "contrast": {
+          "textOnWhite": "AAA",
+          "textOnBlack": "AAA",
+          "accentContrast": "AA",
+          "minimumRatio": "4.5:1"
+        },
+        "focusStates": {
+          "outlineColor": "#FF6B35",
+          "outlineWidth": "2px",
+          "outlineOffset": "2px",
+          "outlineStyle": "solid"
+        },
+        "interactiveElements": {
+          "minTouchTarget": "44px",
+          "minClickTarget": "24px"
+        }
+      },
+  
+      "brandVoice": {
+        "tone": "Professional yet approachable, confident, modern",
+        "writingStyle": "Clear, concise, action-oriented",
+        "personality": "Bold, creative, detail-oriented"
+      }
+    }
+  }
