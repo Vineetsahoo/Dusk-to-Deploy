@@ -234,34 +234,19 @@ a {
 }
 
 .work-row {
-  position: relative;
-  overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 1.2rem;
   padding: clamp(1rem, 2.6vw, 1.8rem) 0;
   border-bottom: 1px solid var(--line);
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease;
-}
-
-.work-row::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(120deg, rgba(201, 255, 51, 0) 0%, rgba(201, 255, 51, 0.95) 45%, rgba(201, 255, 51, 1) 60%, rgba(201, 255, 51, 0.9) 80%, rgba(201, 255, 51, 0.15) 100%);
-  transform: translateX(-120%);
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 0;
+  transition: transform 0.28s ease, border-color 0.28s ease, background-color 0.28s ease, color 0.28s ease;
 }
 
 .work-row:hover {
   border-color: var(--accent);
-  transform: translateY(-3px);
-}
-
-.work-row:hover::before {
-  transform: translateX(0%);
+  background: var(--accent);
+  transform: translateY(-2px);
 }
 
 .work-row:hover .work-title,
@@ -275,8 +260,6 @@ a {
   justify-content: space-between;
   gap: 1rem 1.6rem;
   flex-wrap: wrap;
-  position: relative;
-  z-index: 1;
 }
 
 .work-title {
@@ -284,7 +267,6 @@ a {
   line-height: 0.95;
   letter-spacing: -0.015em;
   text-transform: uppercase;
-  transition: color 0.4s ease;
 }
 
 .work-category {
@@ -294,7 +276,6 @@ a {
   text-transform: uppercase;
   color: var(--muted);
   white-space: nowrap;
-  transition: color 0.4s ease;
 }
 
 .work-arrow {
@@ -307,9 +288,7 @@ a {
   border: 1px solid #444;
   color: var(--text);
   font-size: clamp(0.95rem, 1.8vw, 1.2rem);
-  transition: border-color 0.4s ease, color 0.4s ease, transform 0.4s ease, background-color 0.4s ease;
-  position: relative;
-  z-index: 1;
+  transition: border-color 0.28s ease, color 0.28s ease, transform 0.28s ease, background-color 0.28s ease;
 }
 
 .work-arrow:hover,
@@ -662,15 +641,6 @@ body.reduced-motion .kinetic-track {
 body.reduced-motion .reveal-on-scroll {
   opacity: 1;
   transform: none;
-  transition: none;
-}
-
-body.reduced-motion .work-row::before {
-  transition: none;
-  transform: translateX(0);
-}
-
-body.reduced-motion .work-row {
   transition: none;
 }
 
