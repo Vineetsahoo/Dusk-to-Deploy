@@ -112,6 +112,9 @@ a {
 }
 
 .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   min-height: calc(100vh - 6rem);
@@ -120,6 +123,44 @@ a {
   gap: clamp(1rem, 2vw, 1.7rem);
   padding: clamp(2.8rem, 8vw, 6rem) 0 clamp(2.4rem, 6vw, 4.5rem);
 }
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=80");
+  background-size: cover;
+  background-position: center;
+  filter: blur(4px);
+  transform: scale(1.04);
+  opacity: 0.22;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(8, 8, 8, 0.92) 0%, rgba(8, 8, 8, 0.76) 50%, rgba(8, 8, 8, 0.9) 100%),
+    radial-gradient(circle at 80% 20%, rgba(201, 255, 51, 0.14), rgba(201, 255, 51, 0) 34%);
+}
+
+.hero-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.hero-main {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.7rem);
+}
+
 
 .eyebrow {
   font-size: 0.71rem;
