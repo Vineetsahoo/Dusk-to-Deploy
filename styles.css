@@ -4,6 +4,7 @@
   --muted: #7f7f7f;
   --line: #262626;
   --accent: #c9ff33;
+  --page-gutter: clamp(0.55rem, 2vw, 1.7rem);
   --hero-size: clamp(3rem, 8.2vw, 8.5rem);
   --track-size-primary: clamp(2.2rem, 9vw, 7.2rem);
   --track-size-secondary: clamp(1rem, 2.8vw, 2rem);
@@ -40,7 +41,7 @@ a {
 .page-shell {
   width: 100%;
   margin: 0;
-  padding: clamp(0.8rem, 1.8vw, 1.5rem) clamp(1rem, 3.5vw, 4rem) 2rem;
+  padding: clamp(0.8rem, 1.8vw, 1.5rem) var(--page-gutter) 2rem;
   padding-top: 0px;
 }
 
@@ -376,8 +377,8 @@ a {
   overflow: hidden;
   background: #080808;
   text-align: left;
-  margin-left: calc(-1 * clamp(1rem, 3.5vw, 4rem));
-  margin-right: calc(-1 * clamp(1rem, 3.5vw, 4rem));
+  margin-left: calc(-1 * var(--page-gutter));
+  margin-right: calc(-1 * var(--page-gutter));
   padding: 0;
   border-bottom: none;
 }
@@ -505,7 +506,7 @@ a {
   grid-template-columns: 1fr 1fr;
   align-items: end;
   gap: clamp(2rem, 5vw, 4rem);
-  padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 3.5vw, 4rem) clamp(2rem, 3.5vw, 3rem);
+  padding: clamp(2.5rem, 5vw, 4rem) var(--page-gutter) clamp(2rem, 3.5vw, 3rem);
   border-bottom: 1px solid #1e1e1e;
   min-height: 52vh;
   position: relative;
@@ -667,7 +668,7 @@ a {
   grid-template-columns: auto auto 1fr 1fr;
   gap: clamp(1rem, 3vw, 2.5rem);
   align-items: center;
-  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 3.5vw, 4rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem) var(--page-gutter);
   border-bottom: 1px solid #1e1e1e;
 }
 
@@ -789,7 +790,7 @@ a.contact-detail-value:focus-visible {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem clamp(1rem, 3.5vw, 4rem);
+  padding: 1rem var(--page-gutter);
   gap: 1rem;
 }
 
