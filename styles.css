@@ -178,6 +178,10 @@ a {
   max-width: 11ch;
 }
 
+.hero-title-accent {
+  color: var(--accent);
+}
+
 .kinetic-stage {
   position: relative;
   overflow: hidden;
