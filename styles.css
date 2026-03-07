@@ -382,13 +382,15 @@ a {
 }
 
 .skills-ribbon--top {
+  z-index: 2;
   top: 24%;
   transform: rotate(-2.5deg);
-  background: #c9ff33;
+  background: rgba(201, 255, 51, 0.8);
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.2);
 }
 
 .skills-ribbon--bottom {
+  z-index: 1;
   top: 41%;
   transform: rotate(2.5deg);
   background: rgba(201, 255, 51, 0.62);
