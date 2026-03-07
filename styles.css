@@ -381,6 +381,13 @@ a {
   overflow: hidden;
 }
 
+.skills-ribbon-row {
+  display: flex;
+  width: max-content;
+  flex-shrink: 0;
+  will-change: transform;
+}
+
 .skills-ribbon--top {
   z-index: 2;
   top: 24%;
@@ -408,11 +415,11 @@ a {
   padding-right: clamp(1rem, 2.4vw, 2rem);
 }
 
-.skills-ribbon--top .skills-ribbon-track {
+.skills-ribbon--top .skills-ribbon-row {
   animation: skills-slide-left 22s linear infinite;
 }
 
-.skills-ribbon--bottom .skills-ribbon-track {
+.skills-ribbon--bottom .skills-ribbon-row {
   animation: skills-slide-right 24s linear infinite;
 }
 
@@ -437,8 +444,8 @@ a {
   transform: rotate(45deg);
 }
 
-.skills-banner-section:hover .skills-ribbon-track,
-.skills-banner-section:focus-within .skills-ribbon-track {
+.skills-banner-section:hover .skills-ribbon-row,
+.skills-banner-section:focus-within .skills-ribbon-row {
   animation-play-state: paused;
 }
 
@@ -1171,13 +1178,13 @@ body.reduced-motion .reveal-on-scroll {
   }
 
   to {
-    transform: translateX(-100%);
+    transform: translateX(-50%);
   }
 }
 
 @keyframes skills-slide-right {
   from {
-    transform: translateX(-100%);
+    transform: translateX(-50%);
   }
 
   to {
