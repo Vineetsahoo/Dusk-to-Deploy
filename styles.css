@@ -33,6 +33,67 @@ body {
   line-height: 1.45;
 }
 
+body.is-loading {
+  overflow: hidden;
+}
+
+.screen-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  background: rgba(9, 9, 9, 0.98);
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+
+.screen-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-grid {
+  width: 112px;
+  height: 112px;
+  position: relative;
+}
+
+.loader-box {
+  border: 14px solid #f5f5f5;
+  box-sizing: border-box;
+  position: absolute;
+  display: block;
+}
+
+.loader-box3 {
+  border-color: var(--accent);
+}
+
+.loader-box1 {
+  width: 112px;
+  height: 48px;
+  margin-top: 64px;
+  margin-left: 0;
+  animation: loader-box1-anim 4s 0.5s forwards ease-in-out infinite;
+}
+
+.loader-box2 {
+  width: 48px;
+  height: 48px;
+  margin-top: 0;
+  margin-left: 0;
+  animation: loader-box2-anim 4s 0.5s forwards ease-in-out infinite;
+}
+
+.loader-box3 {
+  width: 48px;
+  height: 48px;
+  margin-top: 0;
+  margin-left: 64px;
+  animation: loader-box3-anim 4s 0.5s forwards ease-in-out infinite;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -1196,6 +1257,42 @@ body.reduced-motion .reveal-on-scroll {
   to {
     transform: translateX(0);
   }
+}
+
+@keyframes loader-box1-anim {
+  0% { width: 112px; height: 48px; margin-top: 64px; margin-left: 0; }
+  12.5%,
+  25%,
+  37.5%,
+  50%,
+  62.5% { width: 48px; height: 48px; margin-top: 64px; margin-left: 0; }
+  75% { width: 48px; height: 112px; margin-top: 0; margin-left: 0; }
+  87.5%,
+  100% { width: 48px; height: 48px; margin-top: 0; margin-left: 0; }
+}
+
+@keyframes loader-box2-anim {
+  0%,
+  12.5%,
+  25%,
+  37.5% { width: 48px; height: 48px; margin-top: 0; margin-left: 0; }
+  50% { width: 112px; height: 48px; margin-top: 0; margin-left: 0; }
+  62.5%,
+  75%,
+  87.5%,
+  100% { width: 48px; height: 48px; margin-top: 0; margin-left: 64px; }
+}
+
+@keyframes loader-box3-anim {
+  0%,
+  12.5% { width: 48px; height: 48px; margin-top: 0; margin-left: 64px; }
+  25% { width: 48px; height: 112px; margin-top: 0; margin-left: 64px; }
+  37.5%,
+  50%,
+  62.5%,
+  75%,
+  87.5% { width: 48px; height: 48px; margin-top: 64px; margin-left: 64px; }
+  100% { width: 112px; height: 48px; margin-top: 64px; margin-left: 0; }
 }
 
 @keyframes skills-slide-left {
