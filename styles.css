@@ -912,6 +912,8 @@ a.contact-detail-value:focus-visible {
   align-items: center;
   padding: 1rem var(--page-gutter);
   gap: 1rem;
+  border-top: 1px solid #1f1f1f;
+  background: #0b0b0b;
 }
 
 .contact-footer-links {
@@ -921,7 +923,7 @@ a.contact-detail-value:focus-visible {
 
 .contact-footer-link {
   font-size: 0.75rem;
-  color: #666;
+  color: #b8b8b8;
   letter-spacing: 0.01em;
   transition: color 0.2s ease;
 }
@@ -933,7 +935,7 @@ a.contact-detail-value:focus-visible {
 
 .contact-footer-copy {
   font-size: 0.75rem;
-  color: #666;
+  color: #b8b8b8;
   margin: 0;
   text-align: right;
 }
