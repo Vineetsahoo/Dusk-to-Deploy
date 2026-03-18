@@ -70,7 +70,7 @@ class MotionController {
 
 function initScreenLoader(): void {
   const loader = document.getElementById("screen-loader");
-  const minDisplayMs = 5000;
+  const minDisplayMs = 6000;
   const startTime = performance.now();
 
   if (!loader) {
