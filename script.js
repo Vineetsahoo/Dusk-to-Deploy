@@ -107,6 +107,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initScreenLoader();
     new MotionController();
     new ShaderAnimation();
+    new AnimatedDock();
 });
 
 class ShaderAnimation {
@@ -196,5 +197,78 @@ class ShaderAnimation {
         this.animationId = requestAnimationFrame(this.animate);
         this.uniforms.time.value += 0.05;
         this.renderer.render(this.scene, this.camera);
+    }
+}
+
+class AnimatedDock {
+    constructor() {
+        this.dock = document.querySelector('.animated-dock');
+        if (!this.dock) return;
+        this.items = Array.from(this.dock.querySelectorAll('.dock-item'));
+        
+        this.baseWidth = 40;
+        this.maxWidth = 80;
+        this.maxDistance = 150;
+        
+        this.itemsData = this.items.map(item => ({
+            el: item,
+            svg: item.querySelector('svg'),
+            targetWidth: this.baseWidth,
+            currentWidth: this.baseWidth
+        }));
+
+        this.mousePos = { x: null };
+        this.isHovering = false;
+
+        this.bindEvents();
+        this.loop();
+    }
+
+    bindEvents() {
+        this.dock.addEventListener('mouseenter', () => {
+            this.isHovering = true;
+        });
+
+        this.dock.addEventListener('mousemove', (e) => {
+            this.mousePos.x = e.clientX;
+        });
+        
+        this.dock.addEventListener('mouseleave', () => {
+            this.isHovering = false;
+            this.mousePos.x = null;
+        });
+    }
+
+    loop() {
+        requestAnimationFrame(() => this.loop());
+
+        this.itemsData.forEach(data => {
+            if (this.isHovering && this.mousePos.x !== null) {
+                const bounds = data.el.getBoundingClientRect();
+                const itemCenterX = bounds.left + bounds.width / 2;
+                const distance = Math.abs(this.mousePos.x - itemCenterX);
+
+                if (distance < this.maxDistance) {
+                    const weight = 1 - (distance / this.maxDistance);
+                    const ease = Math.pow(weight, 1.2);
+                    data.targetWidth = this.baseWidth + (this.maxWidth - this.baseWidth) * ease;
+                } else {
+                    data.targetWidth = this.baseWidth;
+                }
+            } else {
+                data.targetWidth = this.baseWidth;
+            }
+
+            // Spring interpolation
+            data.currentWidth += (data.targetWidth - data.currentWidth) * 0.25; 
+
+            // Apply size
+            data.el.style.width = `${data.currentWidth}px`;
+            data.el.style.height = `${data.currentWidth}px`;
+            
+            // Apply scale to icon proportionally
+            const iconScale = 1 + ((data.currentWidth - this.baseWidth) / (this.maxWidth - this.baseWidth)) * 0.5;
+            data.svg.style.transform = `scale(${iconScale})`;
+        });
     }
 }

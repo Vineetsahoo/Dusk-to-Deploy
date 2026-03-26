@@ -553,7 +553,7 @@ a {
   background: var(--accent);
 }
 
-/* ── Contact Section – "Let's Develop Your Idea" layout ── */
+/* â”€â”€ Contact Section â€“ "Let's Develop Your Idea" layout â”€â”€ */
 .contact-section {
   position: relative;
   overflow: hidden;
@@ -682,7 +682,7 @@ a {
   color: #d0d0d0;
 }
 
-/* ── Contact Top: headline + form ── */
+/* â”€â”€ Contact Top: headline + form â”€â”€ */
 .contact-top {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -721,7 +721,7 @@ a {
   }
 }
 
-/* Decorative outer ring – top-right corner */
+/* Decorative outer ring â€“ top-right corner */
 .contact-top::before {
   content: '';
   position: absolute;
@@ -844,7 +844,7 @@ a {
   color: #0a0a0a;
 }
 
-/* ── Contact Bottom: 4-column grid ── */
+/* â”€â”€ Contact Bottom: 4-column grid â”€â”€ */
 .contact-bottom {
   display: grid;
   grid-template-columns: auto auto 1fr 1fr;
@@ -967,7 +967,7 @@ a.contact-detail-value:focus-visible {
   text-decoration-color: rgba(201, 255, 51, 0.6);
 }
 
-/* ── Contact Footer Bar ── */
+/* â”€â”€ Contact Footer Bar â”€â”€ */
 .contact-footer-bar {
   display: flex;
   justify-content: space-between;
@@ -1462,4 +1462,43 @@ body.reduced-motion .reveal-on-scroll {
   .contact-get-started-btn {
     width: 100%;
   }
+}
+
+/* ── Animated Dock ── */
+.animated-dock {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  height: 4rem;
+  gap: 1rem;
+  padding: 0 1rem 0.75rem 1rem;
+  background: rgba(18, 18, 18, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 255, 51, 0.15);
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+}
+
+.dock-item {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  will-change: width, height;
+}
+
+.dock-item svg {
+  width: 20px;
+  height: 20px;
+  will-change: transform;
 }
