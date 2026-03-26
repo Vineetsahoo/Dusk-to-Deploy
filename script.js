@@ -106,4 +106,95 @@ function initScreenLoader() {
 document.addEventListener("DOMContentLoaded", () => {
     initScreenLoader();
     new MotionController();
+    new ShaderAnimation();
 });
+
+class ShaderAnimation {
+    constructor() {
+        this.container = document.getElementById("shader-container");
+        if (!this.container) return;
+
+        this.init();
+        this.animate = this.animate.bind(this);
+        this.onWindowResize = this.onWindowResize.bind(this);
+        
+        window.addEventListener("resize", this.onWindowResize, false);
+        this.onWindowResize();
+        this.animate();
+    }
+
+    init() {
+        // Vertex shader
+        const vertexShader = `
+          void main() {
+            gl_Position = vec4( position, 1.0 );
+          }
+        `;
+
+        // Fragment shader
+        const fragmentShader = `
+          #define TWO_PI 6.2831853072
+          #define PI 3.14159265359
+
+          precision highp float;
+          uniform vec2 resolution;
+          uniform float time;
+
+          void main(void) {
+            vec2 uv = (gl_FragCoord.xy * 2.0 - resolution.xy) / min(resolution.x, resolution.y);
+            float t = time*0.05;
+            float lineWidth = 0.002;
+
+            vec3 color = vec3(0.0);
+            for(int j = 0; j < 3; j++){
+              for(int i=0; i < 5; i++){
+                color[j] += lineWidth*float(i*i) / abs(fract(t - 0.01*float(j)+float(i)*0.01)*5.0 - length(uv) + mod(uv.x+uv.y, 0.2));
+              }
+            }
+            
+            vec3 accent = vec3(0.788, 1.0, 0.2); // Matches #c9ff33
+            vec3 bg = vec3(0.035, 0.035, 0.035); // Matches #090909
+            gl_FragColor = vec4(bg + color * accent, 1.0);
+          }
+        `;
+
+        this.camera = new THREE.Camera();
+        this.camera.position.z = 1;
+
+        this.scene = new THREE.Scene();
+        this.geometry = new THREE.PlaneGeometry(2, 2);
+
+        this.uniforms = {
+            time: { type: "f", value: 1.0 },
+            resolution: { type: "v2", value: new THREE.Vector2() }
+        };
+
+        this.material = new THREE.ShaderMaterial({
+            uniforms: this.uniforms,
+            vertexShader: vertexShader,
+            fragmentShader: fragmentShader
+        });
+
+        this.mesh = new THREE.Mesh(this.geometry, this.material);
+        this.scene.add(this.mesh);
+
+        this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        this.renderer.setPixelRatio(window.devicePixelRatio);
+        
+        this.container.appendChild(this.renderer.domElement);
+    }
+
+    onWindowResize() {
+        const width = this.container.clientWidth;
+        const height = this.container.clientHeight;
+        this.renderer.setSize(width, height);
+        this.uniforms.resolution.value.x = this.renderer.domElement.width;
+        this.uniforms.resolution.value.y = this.renderer.domElement.height;
+    }
+
+    animate() {
+        this.animationId = requestAnimationFrame(this.animate);
+        this.uniforms.time.value += 0.05;
+        this.renderer.render(this.scene, this.camera);
+    }
+}
