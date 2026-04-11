@@ -1,274 +1,172 @@
-class MotionController {
-    constructor() {
-        this.body = document.body;
-        this.mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-        this.revealTargets = document.querySelectorAll(".reveal-on-scroll");
-        this.observer = null;
-        this.onMotionPreferenceChange = (event) => {
-            this.applyMotionPreference(event.matches);
-            this.setupRevealObserver(event.matches);
-        };
-        this.init();
-    }
+/* ═══════════════════════════════════════════════════════════════
+   NEO-BRUTALISM PORTFOLIO — JavaScript
+   No external dependencies (no Three.js)
+   ═══════════════════════════════════════════════════════════════ */
 
-    init() {
-        const prefersReducedMotion = this.mediaQuery.matches;
-        this.applyMotionPreference(prefersReducedMotion);
-        this.setupRevealObserver(prefersReducedMotion);
-
-        if (typeof this.mediaQuery.addEventListener === "function") {
-            this.mediaQuery.addEventListener("change", this.onMotionPreferenceChange);
-            return;
-        }
-
-        this.mediaQuery.addListener(this.onMotionPreferenceChange);
-    }
-
-    applyMotionPreference(prefersReducedMotion) {
-        this.body.classList.toggle("reduced-motion", prefersReducedMotion);
-    }
-
-    setupRevealObserver(prefersReducedMotion) {
-        if (this.observer) {
-            this.observer.disconnect();
-            this.observer = null;
-        }
-
-        if (prefersReducedMotion) {
-            this.revealTargets.forEach((element) => element.classList.add("is-visible"));
-            return;
-        }
-
-        this.observer = new IntersectionObserver(
-            (entries, observer) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting) {
-                        return;
-                    }
-
-                    entry.target.classList.add("is-visible");
-                    observer.unobserve(entry.target);
-                });
-            },
-            {
-                root: null,
-                rootMargin: "0px 0px -10% 0px",
-                threshold: 0.15
-            }
-        );
-
-        this.revealTargets.forEach((element) => {
-            element.classList.remove("is-visible");
-            this.observer.observe(element);
-        });
-    }
-}
-
+/**
+ * Screen Loader — shows a neo-brutalist loading screen,
+ * then fades it out after page load + minimum display time.
+ */
 function initScreenLoader() {
-    const loader = document.getElementById("screen-loader");
-    const minDisplayMs = 2000;
-    const startTime = performance.now();
+  const loader = document.getElementById('screen-loader');
+  const MIN_DISPLAY_MS = 1600;
+  const startTime = performance.now();
 
-    if (!loader) {
-        return;
-    }
+  if (!loader) return;
 
-    document.body.classList.add("is-loading");
+  document.body.classList.add('is-loading');
 
-    const hideLoader = () => {
-        if (loader.classList.contains("is-hidden")) {
-            return;
-        }
+  const hideLoader = () => {
+    if (loader.classList.contains('is-hidden')) return;
+    loader.classList.add('is-hidden');
+    document.body.classList.remove('is-loading');
+    setTimeout(() => loader.remove(), 400);
+  };
 
-        loader.classList.add("is-hidden");
-        document.body.classList.remove("is-loading");
+  const finishLoading = () => {
+    const elapsed = performance.now() - startTime;
+    const waitTime = Math.max(0, MIN_DISPLAY_MS - elapsed);
+    setTimeout(hideLoader, waitTime);
+  };
 
-        window.setTimeout(() => {
-            loader.remove();
-        }, 650);
-    };
+  if (document.readyState === 'complete') {
+    finishLoading();
+  } else {
+    window.addEventListener('load', finishLoading, { once: true });
+  }
 
-    const finishLoading = () => {
-        const elapsed = performance.now() - startTime;
-        const waitTime = Math.max(0, minDisplayMs - elapsed);
-        window.setTimeout(hideLoader, waitTime);
-    };
-
-    if (document.readyState === "complete") {
-        finishLoading();
-    } else {
-        window.addEventListener("load", finishLoading, { once: true });
-    }
-
-    window.setTimeout(hideLoader, minDisplayMs + 2500);
+  // Safety timeout
+  setTimeout(hideLoader, MIN_DISPLAY_MS + 3000);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-    initScreenLoader();
-    new MotionController();
-    new ShaderAnimation();
-    new AnimatedDock();
+/**
+ * Scroll Reveal — uses IntersectionObserver to snap-reveal
+ * elements with the .reveal-on-scroll class.
+ */
+class ScrollReveal {
+  constructor() {
+    this.targets = document.querySelectorAll('.reveal-on-scroll');
+    this.prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.observer = null;
+
+    this.init();
+
+    // Listen for motion preference changes
+    this.prefersReducedMotion.addEventListener('change', () => this.init());
+  }
+
+  init() {
+    if (this.observer) {
+      this.observer.disconnect();
+      this.observer = null;
+    }
+
+    if (this.prefersReducedMotion.matches) {
+      // Immediately show all elements
+      this.targets.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+
+    this.observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        });
+      },
+      {
+        root: null,
+        rootMargin: '0px 0px -8% 0px',
+        threshold: 0.12,
+      }
+    );
+
+    this.targets.forEach(el => {
+      el.classList.remove('is-visible');
+      this.observer.observe(el);
+    });
+  }
+}
+
+/**
+ * Mobile Navigation — toggles the hamburger menu and mobile nav overlay.
+ */
+class MobileNav {
+  constructor() {
+    this.btn = document.getElementById('hamburger-btn');
+    this.nav = document.getElementById('mobile-nav');
+    this.closeLinks = document.querySelectorAll('[data-nav-close]');
+
+    if (!this.btn || !this.nav) return;
+
+    this.btn.addEventListener('click', () => this.toggle());
+
+    this.closeLinks.forEach(link => {
+      link.addEventListener('click', () => this.close());
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.nav.classList.contains('is-open')) {
+        this.close();
+        this.btn.focus();
+      }
+    });
+  }
+
+  toggle() {
+    const isOpen = this.nav.classList.toggle('is-open');
+    this.btn.classList.toggle('is-open', isOpen);
+    this.btn.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+
+  close() {
+    this.nav.classList.remove('is-open');
+    this.btn.classList.remove('is-open');
+    this.btn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+}
+
+/**
+ * Skills Marquee — clones the skill items track for seamless infinite scroll.
+ * The CSS animation handles the actual scrolling.
+ */
+class SkillsMarquee {
+  constructor() {
+    const tracks = document.querySelectorAll('.skills-track');
+    tracks.forEach(track => this.setupTrack(track));
+  }
+
+  setupTrack(track) {
+    // The CSS animation translateX(-50%) will work because we have
+    // duplicate content in the HTML. No additional JS cloning needed
+    // since we already doubled the items in the HTML.
+    // But let's ensure the track width is correct:
+    const items = track.querySelectorAll('.skill-item');
+    if (items.length === 0) return;
+
+    // Pause on hover for accessibility
+    const parent = track.closest('.skills-section');
+    if (parent) {
+      parent.addEventListener('mouseenter', () => {
+        track.style.animationPlayState = 'paused';
+      });
+      parent.addEventListener('mouseleave', () => {
+        track.style.animationPlayState = 'running';
+      });
+    }
+  }
+}
+
+/**
+ * Init everything on DOMContentLoaded
+ */
+document.addEventListener('DOMContentLoaded', () => {
+  initScreenLoader();
+  new ScrollReveal();
+  new MobileNav();
+  new SkillsMarquee();
 });
-
-class ShaderAnimation {
-    constructor() {
-        this.container = document.getElementById("shader-container");
-        if (!this.container) return;
-
-        this.init();
-        this.animate = this.animate.bind(this);
-        this.onWindowResize = this.onWindowResize.bind(this);
-        
-        window.addEventListener("resize", this.onWindowResize, false);
-        this.onWindowResize();
-        this.animate();
-    }
-
-    init() {
-        // Vertex shader
-        const vertexShader = `
-          void main() {
-            gl_Position = vec4( position, 1.0 );
-          }
-        `;
-
-        // Fragment shader
-        const fragmentShader = `
-          #define TWO_PI 6.2831853072
-          #define PI 3.14159265359
-
-          precision highp float;
-          uniform vec2 resolution;
-          uniform float time;
-
-          void main(void) {
-            vec2 uv = (gl_FragCoord.xy * 2.0 - resolution.xy) / min(resolution.x, resolution.y);
-            float t = time*0.05;
-            float lineWidth = 0.002;
-
-            vec3 color = vec3(0.0);
-            for(int j = 0; j < 3; j++){
-              for(int i=0; i < 5; i++){
-                color[j] += lineWidth*float(i*i) / abs(fract(t - 0.01*float(j)+float(i)*0.01)*5.0 - length(uv) + mod(uv.x+uv.y, 0.2));
-              }
-            }
-            
-            vec3 accent = vec3(0.788, 1.0, 0.2); // Matches #c9ff33
-            vec3 bg = vec3(0.035, 0.035, 0.035); // Matches #090909
-            gl_FragColor = vec4(bg + color * accent, 1.0);
-          }
-        `;
-
-        this.camera = new THREE.Camera();
-        this.camera.position.z = 1;
-
-        this.scene = new THREE.Scene();
-        this.geometry = new THREE.PlaneGeometry(2, 2);
-
-        this.uniforms = {
-            time: { type: "f", value: 1.0 },
-            resolution: { type: "v2", value: new THREE.Vector2() }
-        };
-
-        this.material = new THREE.ShaderMaterial({
-            uniforms: this.uniforms,
-            vertexShader: vertexShader,
-            fragmentShader: fragmentShader
-        });
-
-        this.mesh = new THREE.Mesh(this.geometry, this.material);
-        this.scene.add(this.mesh);
-
-        this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        this.renderer.setPixelRatio(window.devicePixelRatio);
-        
-        this.container.appendChild(this.renderer.domElement);
-    }
-
-    onWindowResize() {
-        const width = this.container.clientWidth;
-        const height = this.container.clientHeight;
-        this.renderer.setSize(width, height);
-        this.uniforms.resolution.value.x = this.renderer.domElement.width;
-        this.uniforms.resolution.value.y = this.renderer.domElement.height;
-    }
-
-    animate() {
-        this.animationId = requestAnimationFrame(this.animate);
-        this.uniforms.time.value += 0.05;
-        this.renderer.render(this.scene, this.camera);
-    }
-}
-
-class AnimatedDock {
-    constructor() {
-        this.dock = document.querySelector('.animated-dock');
-        if (!this.dock) return;
-        this.items = Array.from(this.dock.querySelectorAll('.dock-item'));
-        
-        this.baseWidth = 40;
-        this.maxWidth = 80;
-        this.maxDistance = 150;
-        
-        this.itemsData = this.items.map(item => ({
-            el: item,
-            svg: item.querySelector('svg'),
-            targetWidth: this.baseWidth,
-            currentWidth: this.baseWidth
-        }));
-
-        this.mousePos = { x: null };
-        this.isHovering = false;
-
-        this.bindEvents();
-        this.loop();
-    }
-
-    bindEvents() {
-        this.dock.addEventListener('mouseenter', () => {
-            this.isHovering = true;
-        });
-
-        this.dock.addEventListener('mousemove', (e) => {
-            this.mousePos.x = e.clientX;
-        });
-        
-        this.dock.addEventListener('mouseleave', () => {
-            this.isHovering = false;
-            this.mousePos.x = null;
-        });
-    }
-
-    loop() {
-        requestAnimationFrame(() => this.loop());
-
-        this.itemsData.forEach(data => {
-            if (this.isHovering && this.mousePos.x !== null) {
-                const bounds = data.el.getBoundingClientRect();
-                const itemCenterX = bounds.left + bounds.width / 2;
-                const distance = Math.abs(this.mousePos.x - itemCenterX);
-
-                if (distance < this.maxDistance) {
-                    const weight = 1 - (distance / this.maxDistance);
-                    const ease = Math.pow(weight, 1.2);
-                    data.targetWidth = this.baseWidth + (this.maxWidth - this.baseWidth) * ease;
-                } else {
-                    data.targetWidth = this.baseWidth;
-                }
-            } else {
-                data.targetWidth = this.baseWidth;
-            }
-
-            // Spring interpolation
-            data.currentWidth += (data.targetWidth - data.currentWidth) * 0.25; 
-
-            // Apply size
-            data.el.style.width = `${data.currentWidth}px`;
-            data.el.style.height = `${data.currentWidth}px`;
-            
-            // Apply scale to icon proportionally
-            const iconScale = 1 + ((data.currentWidth - this.baseWidth) / (this.maxWidth - this.baseWidth)) * 0.5;
-            data.svg.style.transform = `scale(${iconScale})`;
-        });
-    }
-}
