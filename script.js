@@ -141,23 +141,30 @@ class SkillsMarquee {
   }
 
   setupTrack(track) {
-    // The CSS animation translateX(-50%) will work because we have
-    // duplicate content in the HTML. No additional JS cloning needed
-    // since we already doubled the items in the HTML.
-    // But let's ensure the track width is correct:
-    const items = track.querySelectorAll('.skill-item');
+    if (track.dataset.loopReady === 'true') return;
+
+    const items = Array.from(track.children);
     if (items.length === 0) return;
 
-    // Pause on hover for accessibility
-    const parent = track.closest('.skills-section');
-    if (parent) {
-      parent.addEventListener('mouseenter', () => {
+    // Duplicate one full set so translateX(-50%) creates a seamless loop.
+    items.forEach((item) => {
+      const clone = item.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    });
+
+    // Pause each row on hover for accessibility.
+    const row = track.closest('.skills-marquee');
+    if (row) {
+      row.addEventListener('mouseenter', () => {
         track.style.animationPlayState = 'paused';
       });
-      parent.addEventListener('mouseleave', () => {
+      row.addEventListener('mouseleave', () => {
         track.style.animationPlayState = 'running';
       });
     }
+
+    track.dataset.loopReady = 'true';
   }
 }
 
