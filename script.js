@@ -90,6 +90,22 @@ class ScrollReveal {
 }
 
 /**
+ * Logo Scroll — scrolls to home when clicking the logo.
+ */
+function initLogoScroll() {
+  const logo = document.querySelector('.logo');
+  if (!logo) return;
+
+  logo.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+}
+
+/**
  * Mobile Navigation — toggles the hamburger menu and mobile nav overlay.
  */
 class MobileNav {
@@ -173,6 +189,7 @@ class SkillsMarquee {
  */
 document.addEventListener('DOMContentLoaded', () => {
   initScreenLoader();
+  initLogoScroll();
   new ScrollReveal();
   new MobileNav();
   new SkillsMarquee();
