@@ -247,3 +247,6 @@ copy.onclick = async () => {
   setTimeout(() => (copy.textContent = 'Copy address'), 2000)
 }
 document.fonts.ready.then(() => ScrollTrigger.refresh())
+// Fetch the project pictures as soon as the page itself is done, so a jump never lands on an empty card.
+const warmImages = () => $$('img[loading=lazy]').forEach((i) => { i.loading = 'eager'; i.decode().catch(() => {}) })
+document.readyState === 'complete' ? warmImages() : addEventListener('load', warmImages, { once: true })
