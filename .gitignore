@@ -7,3 +7,9 @@ resume.docx
 resume.doc
 *.resume
 Resume.pdf
+
+# Build
+node_modules
+dist
+.vercel
+.env*

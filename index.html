@@ -1,575 +1,204 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vineet Sahoo — Creative Developer Portfolio</title>
-  <meta name="description" content="Portfolio of Vineet Sahoo — Full-stack developer crafting bold, user-focused web applications with clean architecture and scalable design." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&display=block"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vineet Sahoo, full-stack developer and DevOps engineer</title>
+<meta name="description" content="Vineet Sahoo is a full-stack developer and DevOps engineer in Chennai. He builds web apps, then the pipelines, security checks and monitoring that keep them running.">
+<meta name="theme-color" content="#0B1220">
+<meta property="og:title" content="Vineet Sahoo, full-stack developer and DevOps engineer">
+<meta property="og:description" content="Web apps, and the pipelines, security checks and monitoring that keep them running.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vineetsahoo.vercel.app/">
+<meta property="og:image" content="https://vineetsahoo.vercel.app/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-  <!-- ═══════════════ SCREEN LOADER ═══════════════ -->
-  <div class="screen-loader" id="screen-loader" aria-label="Loading" role="status">
-    <div>
-      <div class="loader-blocks" aria-hidden="true">
-        <span class="loader-block"></span>
-        <span class="loader-block"></span>
-        <span class="loader-block"></span>
-      </div>
-      <p class="loader-text">LOADING…</p>
-    </div>
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="loader" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Vineet Sahoo, back to top"></a>
+  <a class="btn small" href="#contact" data-magnet>Get in touch</a>
+</header>
+
+<button id="orb" type="button" aria-expanded="false" aria-controls="om" aria-label="Open navigation"><span class="o-ring" aria-hidden="true"></span><span class="o-face" aria-hidden="true"><span class="o-shade"></span><svg viewBox="0 0 100 100"><g class="o-sun"><path d="M34 60H66M39 60a11 11 0 0 1 22 0M50 41V36M37 46.500L33.500 43M63 46.500L66.500 43"/></g><path class="o-x" d="M39 39L61 61M61 39L39 61"/></svg></span></button>
+<div id="om" role="dialog" aria-modal="true" aria-label="Navigation">
+  <ul class="om-row">
+    <li class="om-p"><a class="om-a" href="#work"><span class="om-n">19:00</span><span class="om-gn" aria-hidden="true">01</span><svg class="om-g" viewBox="0 0 120 120" aria-hidden="true"><rect x="18" y="42" width="66" height="46" rx="8"/><rect class="g1" x="26" y="30" width="66" height="46" rx="8"/><rect class="g2" x="34" y="18" width="66" height="46" rx="8"/></svg><span class="om-bt"><span class="om-t">Work</span><span class="om-s">Four files, stacked</span></span></a></li>
+    <li class="om-p"><a class="om-a" href="#process"><span class="om-n">21:04</span><span class="om-gn" aria-hidden="true">02</span><svg class="om-g" viewBox="0 0 120 120" aria-hidden="true"><path class="flow" d="M16 74L44 48L76 78L106 52"/><circle cx="16" cy="74" r="6"/><circle cx="44" cy="48" r="6"/><circle cx="76" cy="78" r="6"/><circle cx="106" cy="52" r="6"/></svg><span class="om-bt"><span class="om-t">Process</span><span class="om-s">How a change goes out</span></span></a></li>
+    <li class="om-p"><a class="om-a" href="#about"><span class="om-n">06:12</span><span class="om-gn" aria-hidden="true">03</span><svg class="om-g" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="16"/><circle cx="60" cy="60" r="32"/><g class="orbit"><circle cx="60" cy="60" r="48" opacity=".6"/><circle class="dot" cx="60" cy="12" r="6"/></g></svg><span class="om-bt"><span class="om-t">About</span><span class="om-s">Who is on the other end</span></span></a></li>
+    <li class="om-p"><a class="om-a" href="#stack"><span class="om-n">12:00</span><span class="om-gn" aria-hidden="true">04</span><svg class="om-g" viewBox="0 0 120 120" aria-hidden="true"><rect class="sq" style="--d:0.0s" x="18" y="18" width="24" height="24" rx="5"/><rect class="sq" style="--d:0.1s" x="48" y="18" width="24" height="24" rx="5"/><rect class="sq" style="--d:0.2s" x="78" y="18" width="24" height="24" rx="5"/><rect class="sq" style="--d:0.1s" x="18" y="48" width="24" height="24" rx="5"/><rect class="sq" style="--d:0.2s" x="48" y="48" width="24" height="24" rx="5"/><rect class="sq" style="--d:0.3s" x="78" y="48" width="24" height="24" rx="5"/><rect class="sq" style="--d:0.2s" x="18" y="78" width="24" height="24" rx="5"/><rect class="sq" style="--d:0.3s" x="48" y="78" width="24" height="24" rx="5"/><rect class="sq" style="--d:0.4s" x="78" y="78" width="24" height="24" rx="5"/></svg><span class="om-bt"><span class="om-t">Stack</span><span class="om-s">Fourteen stops, one route</span></span></a></li>
+    <li class="om-p"><a class="om-a" href="#record"><span class="om-n">18:30</span><span class="om-gn" aria-hidden="true">05</span><svg class="om-g" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 12V108M60 32H102M60 60H20M60 88H102"/><circle class="rd" style="--d:0s" cx="60" cy="32" r="7"/><circle class="rd" style="--d:.15s" cx="60" cy="60" r="7"/><circle class="rd" style="--d:.3s" cx="60" cy="88" r="7"/></svg><span class="om-bt"><span class="om-t">Record</span><span class="om-s">Awards, certs, training</span></span></a></li>
+    <li class="om-p"><a class="om-a" href="#contact"><span class="om-n">21:00</span><span class="om-gn" aria-hidden="true">06</span><svg class="om-g" viewBox="0 0 120 120" aria-hidden="true"><rect x="12" y="28" width="96" height="66" rx="9"/><path class="flap" d="M14 34L60 70L106 34"/></svg><span class="om-bt"><span class="om-t">Contact</span><span class="om-s">Say hello</span></span></a></li>
+  </ul>
+  <p class="om-foot"><a href="mailto:vineetsahoo3@gmail.com">vineetsahoo3@gmail.com</a><span><a href="https://github.com/Vineetsahoo" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/vineet-sahoo-81b022311/" target="_blank" rel="noopener">LinkedIn</a></span></p>
+</div>
+
+<main id="main">
+
+<section class="hero" id="top" data-tone="dark">
+  <div class="h-copy">
+    <h1 aria-label="Vineet Sahoo"><span aria-hidden="true">Vineet</span><span aria-hidden="true">Sahoo<b>.</b></span></h1>
+    <p class="slot"><span class="sr">Building secure, automated, observable, reliable systems.</span><span aria-hidden="true">Building</span><span class="win" aria-hidden="true"><span class="reel"><em>secure</em><em>automated</em><em>observable</em><em>reliable</em><em>secure</em></span></span><span aria-hidden="true">systems.</span></p>
+    <p class="intro">Full-stack developer and DevOps engineer in Chennai. I build web apps, then the pipelines, security checks and monitoring that keep them running.</p>
+    <div class="actions"><a class="btn star" href="#work" data-magnet>View the files</a><a class="link" href="mailto:vineetsahoo3@gmail.com">Email me</a></div>
   </div>
+  <div class="h-watch">
+    <div class="orbits" aria-hidden="true"></div>
+    <div class="watch" id="chrono"><button type="button" aria-label="Run the chronograph through one full deploy"></button></div>
+    <p class="tag"><span>Field tag</span>If you can read this, the deploy worked.</p>
+  </div>
+</section>
 
-  <!-- ═══════════════ HEADER / NAV ═══════════════ -->
-  <header class="site-header" id="home">
-    <a class="logo" href="#home">VINEET SAHOO</a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a class="nav-link" href="#about">ABOUT</a>
-      <a class="nav-link" href="#work">WORK</a>
-      <a class="nav-link" href="#showcase">SHOWCASE</a>
-      <a class="nav-link" href="#contact">CONTACT</a>
-      <a class="nav-link nav-link--cta" href="#contact">LET'S TALK →</a>
-    </nav>
-    <button class="hamburger" id="hamburger-btn" aria-label="Open menu" aria-expanded="false">
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
-    </button>
+<section class="work" id="work" data-tone="dark" aria-labelledby="work-h">
+  <header class="head">
+    <h2 id="work-h">Four <em>files</em>, stacked.</h2>
+    <p>Pull a tab to jump to a file. Three of these are live, and all four have their code on GitHub.</p>
   </header>
-
-  <!-- Mobile nav overlay -->
-  <div class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-    <a class="mobile-nav-link" href="#about" data-nav-close>ABOUT</a>
-    <a class="mobile-nav-link" href="#work" data-nav-close>WORK</a>
-    <a class="mobile-nav-link" href="#showcase" data-nav-close>SHOWCASE</a>
-    <a class="mobile-nav-link" href="#contact" data-nav-close>CONTACT</a>
-    <a class="mobile-nav-link mobile-nav-link--cta" href="#contact" data-nav-close>LET'S TALK →</a>
+  <ol class="folders">
+    <li class="folder mora" style="--i:0" id="file-mora">
+      <a class="tab" href="#file-mora" aria-label="Go to file 01, Mora AI"><span class="t-n">01 · </span>Mora AI</a>
+      <div class="back">
+        <div class="copy"><h3>Mora AI</h3><p>Reads CI/CD logs and pinpoints why a build or deployment failed, so the fix starts at the cause.</p><p class="out">Best DevOps Project 2026. An estimated 30% cut in simulated time to resolution.</p></div>
+        <div class="papers"><div class="paper log" role="img" aria-label="Illustration of a CI log with the failing step marked and its root cause named."><p>ci.log</p><pre>step 4  install deps   ok
+step 5  run tests      ok
+step 6  build image    ok
+<mark>step 7  push registry  ERR</mark>
+step 8  deploy    skipped</pre><p class="cause"><b>Root cause</b>Why the build failed, in one line.</p></div><figure class="paper shot main"><img src="/img/mora-city.webp" width="1440" height="830" loading="lazy" alt="Mora AI site: a paper plane flying over an office district at night."></figure></div>
+        <div class="pocket"><div class="actions"><a class="btn" href="https://mora-ai-ten.vercel.app" target="_blank" rel="noopener">Open Mora AI</a><a class="link" href="https://github.com/Vineetsahoo/Mora-AI" target="_blank" rel="noopener">Read the code</a></div><p class="tech">React, Express, AWS Bedrock, Ollama, Prometheus, Jenkins</p></div>
+      </div>
+    </li>
+    <li class="folder vault" style="--i:1" id="file-vault">
+      <a class="tab" href="#file-vault" aria-label="Go to file 02, PassVault"><span class="t-n">02 · </span>PassVault</a>
+      <div class="back">
+        <div class="copy"><h3>PassVault</h3><p>A digital wallet for tickets, coupons and loyalty cards, with AES-based encrypted storage, expiry alerts and activity tracking.</p><p class="out">Encrypted at rest. Warns you before anything expires.</p></div>
+        <div class="papers"><div class="paper pass p1" aria-hidden="true"><b>Loyalty</b><em>8 of 10</em><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="paper pass p2" aria-hidden="true"><b>Coupon</b><em>2 days left</em><strong>20% off</strong></div><div class="paper pass p3" role="img" aria-label="Illustration of a ticket, a coupon and a loyalty card."><b>Ticket</b><em>Row F, 12</em><strong>Admit one</strong><span class="bars"></span></div></div>
+        <div class="pocket"><div class="actions"><a class="btn" href="https://github.com/Vineetsahoo/Passvault--New" target="_blank" rel="noopener">Read the code</a></div><p class="tech">TypeScript, React, Node.js, MongoDB</p></div>
+      </div>
+    </li>
+    <li class="folder ghost" style="--i:2" id="file-ghost">
+      <a class="tab" href="#file-ghost" aria-label="Go to file 03, GhostCred"><span class="t-n">03 · </span>GhostCred</a>
+      <div class="back">
+        <div class="copy"><h3>GhostCred</h3><p>A CLI secret scanner for AI dev toolchains: MCP configs, IDE settings and shell history. It maps a leak’s blast radius and blocks pull requests.</p><p class="out">144 tests. The leak stops before it merges.</p></div>
+        <div class="papers"><figure class="paper shot second"><img src="/img/ghostcred-app.webp" width="1000" height="400" loading="lazy" alt="GhostCred app listing found keys with their status and location."></figure><figure class="paper shot main"><img src="/img/ghostcred.webp" width="1440" height="900" loading="lazy" alt="GhostCred site showing editor config files with leaked keys redacted."></figure></div>
+        <div class="pocket"><div class="actions"><a class="btn" href="https://ghostcred-site.vercel.app" target="_blank" rel="noopener">Open GhostCred</a><a class="link" href="https://github.com/Vineetsahoo/GhostCred" target="_blank" rel="noopener">Read the code</a></div><p class="tech">Python, CLI, GitHub Actions</p></div>
+      </div>
+    </li>
+    <li class="folder collab" style="--i:3" id="file-collab">
+      <a class="tab" href="#file-collab" aria-label="Go to file 04, CollabTask"><span class="t-n">04 · </span>CollabTask</a>
+      <div class="back">
+        <div class="copy"><h3>CollabTask</h3><p>A team collaboration platform with task management, communication, project tracking and role-based access.</p><p class="out">Roles decide who sees and who changes what.</p></div>
+        <div class="papers"><div class="paper roles" role="img" aria-label="Illustration of role-based access: admins reach tasks, chat and projects; members and viewers reach less."><p>Who can do what</p><table aria-hidden="true"><tr><td></td><td>Admin</td><td>Member</td><td>Viewer</td></tr><tr><td>Tasks</td><td>●</td><td>●</td><td>○</td></tr><tr><td>Chat</td><td>●</td><td>●</td><td>○</td></tr><tr><td>Projects</td><td>●</td><td>○</td><td>●</td></tr></table></div><figure class="paper shot main"><img src="/img/collabtask.webp" width="1150" height="820" loading="lazy" alt="CollabTask dashboard with task counts, a to-do list and a time tracker."></figure></div>
+        <div class="pocket"><div class="actions"><a class="btn" href="https://collab-task-two.vercel.app" target="_blank" rel="noopener">Open CollabTask</a><a class="link" href="https://github.com/Vineetsahoo/CollabTask" target="_blank" rel="noopener">Read the code</a></div><p class="tech">React, TypeScript, Firebase</p></div>
+      </div>
+    </li>
+  </ol>
+  <div class="more">
+    <h3>Also in the <em>drawer</em></h3>
+    <ul>
+      <li><a class="mini" href="https://optelos.vercel.app" target="_blank" rel="noopener"><span class="mf" aria-hidden="true"><i></i><i></i><i></i><b></b></span><strong>Optelos</strong><span>Finds cloud cost savings across AWS, Azure and Google Cloud, and writes the Ansible playbook for each fix. A demo on sample data.</span></a></li>
+      <li><a class="mini" href="https://github.com/Vineetsahoo/Relay-Job-Scheduler" target="_blank" rel="noopener"><span class="mf" aria-hidden="true"><i></i><i></i><i></i><b></b></span><strong>Relay</strong><span>A distributed job scheduler: a REST API, workers that claim jobs safely in parallel, and a dashboard to watch them.</span></a></li>
+      <li><a class="mini" href="https://github.com/Vineetsahoo?tab=repositories" target="_blank" rel="noopener"><span class="mf" aria-hidden="true"><i></i><i></i><i></i><b></b></span><strong>Everything else</strong><span>All my public repositories.</span></a></li>
+    </ul>
   </div>
+</section>
 
-  <main>
-
-    <!-- ═══════════════ HERO SECTION ═══════════════ -->
-    <section class="hero" aria-label="Introduction">
-      <!-- Dot pattern overlay -->
-      <div class="hero-dots" aria-hidden="true"></div>
-
-      <!-- Floating decorative shapes -->
-      <div class="hero-shapes" aria-hidden="true">
-        <div class="hero-shape hero-shape--circle"></div>
-        <div class="hero-shape hero-shape--zigzag">
-          <svg width="120" height="40" viewBox="0 0 120 40" fill="none"><path d="M0 20L15 5l15 15L45 5l15 15L75 5l15 15L105 5l15 15" stroke="#000" stroke-width="4" fill="none"/></svg>
-        </div>
-        <div class="hero-shape hero-shape--plus">
-          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="18" y="0" width="12" height="48" fill="#FF6B6B" stroke="#000" stroke-width="3"/><rect x="0" y="18" width="48" height="12" fill="#FF6B6B" stroke="#000" stroke-width="3"/></svg>
-        </div>
-        <div class="hero-shape hero-shape--arrow">
-          <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><path d="M10 50L50 10M50 10H20M50 10v30" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div class="hero-shape hero-shape--donut"></div>
+<section class="night" id="process" data-tone="dark" aria-labelledby="pro-h">
+  <div class="n-stage">
+    <canvas class="n-pulse" aria-hidden="true"></canvas>
+    <div class="n-track">
+      <div class="n-scene n-open">
+        <h2 id="pro-h">How a change goes <em>out</em>.</h2>
+        <p>On paper it is four steps. At 11:40 at night it feels different. Here is one change, told as one night. The line on the water is my pulse.</p>
       </div>
-
-      <div class="hero-container">
-        <div class="hero-content">
-          <h1 class="hero-title">
-            <span class="hero-title-line hero-title-line--1">
-              <span class="hero-sticker hero-sticker--white">I Build
-                <span class="hero-sticker-star" aria-hidden="true">
-                  <svg width="48" height="48" viewBox="0 0 64 64" fill="none"><path d="M32 0l8 24h24l-20 14 8 26-20-14-20 14 8-26L0 24h24z" fill="#FFD93D" stroke="#000" stroke-width="3"/></svg>
-                </span>
-              </span>
-            </span>
-            <span class="hero-title-line hero-title-line--2">
-              <span class="hero-sticker hero-sticker--yellow">digital experiences</span>
-            </span>
-            <span class="hero-title-line hero-title-line--3">
-              <span class="hero-sticker hero-sticker--accent">that matter.</span>
-            </span>
-          </h1>
-
-          <div class="hero-bottom">
-            <div class="hero-desc-card">
-              <!-- Bouncing star badge -->
-              <div class="hero-star-badge" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="black" stroke-width="2">
-                  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>
-                </svg>
-              </div>
-              <p class="hero-desc">
-                Full-stack developer with 3 years of experience, crafting clean systems
-                and user-focused web applications. From ideation to deployment — performance,
-                usability, and maintainable code across 15+ projects.
-              </p>
-              <div class="hero-btns">
-                <a href="#work" class="btn btn--primary">VIEW MY WORK
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                </a>
-                <a href="#contact" class="btn btn--outline">GET IN TOUCH</a>
-              </div>
-            </div>
-
-            <!-- Decorative rotated panel -->
-            <div class="hero-deco-panel" aria-hidden="true">
-              <span class="hero-deco-bg-text">#1</span>
-              <div class="hero-deco-inner">
-                <div class="hero-deco-label-dark">Creative</div>
-                <div class="hero-deco-label-accent">Developer</div>
-              </div>
-            </div>
-          </div>
+      <article class="n-scene s1">
+        <div class="n-copy"><p class="time" data-d=".12">21<b>:</b>04</p><h3>A message lands.</h3><p class="q">“Before I touch any code, I ask what could go wrong.”</p><p class="n-note">Define the problem, the failure modes and what done means.</p></div>
+        <div class="n-art">
+          <div class="note" data-d=".16"><p>Before any code</p><ul><li>What can break?</li><li>What does done look like?</li><li>Who is waiting on this?</li><li>What if it goes wrong?</li></ul></div>
+          <div class="toast" data-d=".42" aria-hidden="true"><i></i><span><b>Build keeps failing</b>just now</span></div>
+          <div class="pencil" data-d=".7" aria-hidden="true"></div>
         </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════ SKILLS MARQUEE ═══════════════ -->
-    <section class="skills-section" aria-label="Technical skills">
-      <h2 class="sr-only">Core Skills</h2>
-      <div class="skills-marquee">
-        <div class="skills-track">
-          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/html5/000000" alt="" loading="lazy" /><span class="skill-name">HTML5</span></span>
-          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/css/000000" alt="" loading="lazy" /><span class="skill-name">CSS3</span></span>
-          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/javascript/000000" alt="" loading="lazy" /><span class="skill-name">JavaScript</span></span>
-          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/typescript/000000" alt="" loading="lazy" /><span class="skill-name">TypeScript</span></span>
-          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/react/000000" alt="" loading="lazy" /><span class="skill-name">React</span></span>
-          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/nodedotjs/000000" alt="" loading="lazy" /><span class="skill-name">Node.js</span></span>
-          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/mongodb/000000" alt="" loading="lazy" /><span class="skill-name">MongoDB</span></span>
-          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/git/000000" alt="" loading="lazy" /><span class="skill-name">Git</span></span>          
-          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/kubernetes/000000" alt="" loading="lazy" /><span class="skill-name">Kubernetes</span></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════ ABOUT SECTION ═══════════════ -->
-    <section class="about-section" id="about" aria-label="About me">
-      <div class="about-container">
-        <div class="about-header reveal-on-scroll">
-          <span class="badge-label">WHO AM I</span>
-          <h2 class="about-title">HELLO<br />THERE !!</h2>
-        </div>
-
-        <div class="about-hero reveal-on-scroll">
-          <div class="about-media">
-            <div class="about-photo-wrapper">
-              <img class="about-photo" src="Profile_Pic.jpeg" alt="Portrait of Vineet Sahoo" loading="lazy" />
-            </div>
-            <span class="about-photo-badge">DEV SINCE 2023</span>
-          </div>
-
-          <div class="about-content">
-            <h3 class="about-content-title">BUILDING<br />THE WEB.</h3>
-            <p class="about-body">
-              I am a developer with 3 years of experience building practical, user-focused web
-              applications. I enjoy turning ideas into reliable products with clean architecture,
-              intuitive UI, and scalable backend logic.
-            </p>
-            <p class="about-body">
-              From planning to deployment, I focus on performance, usability, and maintainable code.
-              Across 15+ projects, I have worked on productivity tools, security-focused apps, and
-              sustainability solutions that are responsive and production-ready.
-            </p>
-            <ul class="about-stats" aria-label="Experience highlights">
-              <li class="stat-badge">★ 15+ PROJECTS</li>
-              <li class="stat-badge">★ 3 YEARS EXPERIENCE</li>
-              <li class="stat-badge">★ WEB APPS &amp; PRODUCTS</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="skills-section" aria-label="Tools and platforms skills">
-      <h2 class="sr-only">Tools and Platforms</h2>
-      <div class="skills-marquee skills-marquee--reverse">
-        <div class="skills-track">
-          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/github/000000" alt="" loading="lazy" /><span class="skill-name">GitHub</span></span>
-          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/ansible/000000" alt="" loading="lazy" /><span class="skill-name">Ansible</span></span>
-          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/npm/000000" alt="" loading="lazy" /><span class="skill-name">NPM</span></span>
-          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/terraform/000000" alt="" loading="lazy" /><span class="skill-name">Terraform</span></span>
-          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/firebase/000000" alt="" loading="lazy" /><span class="skill-name">Firebase</span></span>
-          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/vercel/000000" alt="" loading="lazy" /><span class="skill-name">Vercel</span></span>
-          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/docker/000000" alt="" loading="lazy" /><span class="skill-name">Docker</span></span>
-          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/figma/000000" alt="" loading="lazy" /><span class="skill-name">Figma</span></span>
-          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/jenkins/000000" alt="" loading="lazy" /><span class="skill-name">Jenkins</span></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════ PROJECTS / WORK SECTION ═══════════════ -->
-    <section class="work-section" id="work" aria-label="Selected works">
-      <div class="work-container">
-        <div class="section-header reveal-on-scroll">
-          <div class="section-header-line" aria-hidden="true"></div>
-          <h2 class="section-title">SELECTED <span class="section-title-stroke">WORKS</span></h2>
-          <a href="https://github.com/Vineetsahoo" target="_blank" rel="noopener noreferrer" class="section-subtitle github-link"> CURATED PROJECTS </a>
-        </div>
-
-        <div class="works-grid" role="list" aria-label="Project cards">
-          <article class="work-card reveal-on-scroll" role="listitem">
-            <div class="work-card-header work-card-header--accent">
-              <span class="work-card-category">AI & DevOps</span>
-              <span class="work-card-number">01</span>
-            </div>
-            <div class="work-card-body">
-              <h3 class="work-card-title">AI-DRIVEN CI/CD RCA DASHBOARD</h3>
-              <p class="work-card-desc">An intelligent dashboard powered by AI for Root Cause Analysis in CI/CD pipelines, automating failure diagnosis and providing actionable insights for faster deployments.</p>
-              <div class="work-card-tags">
-                <span class="work-tag">AI/ML</span><span class="work-tag">CI/CD</span><span class="work-tag">DEVOPS</span>
-              </div>
-            </div>
-            <div class="work-card-footer">
-              <a class="work-link" href="https://github.com/Vineetsahoo/AI-Driven-CI-CD-RCA-Dashboard" target="_blank" rel="noreferrer" aria-label="View AI-Driven CI/CD RCA Dashboard on GitHub">VIEW PROJECT <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="work-card reveal-on-scroll" role="listitem">
-            <div class="work-card-header work-card-header--yellow">
-              <span class="work-card-category">COLLABORATION</span>
-              <span class="work-card-number">02</span>
-            </div>
-            <div class="work-card-body">
-              <h3 class="work-card-title">COLLABTASK</h3>
-              <p class="work-card-desc">A real-time team collaboration platform for task management, communication, and project tracking with role-based access.</p>
-              <div class="work-card-tags">
-                <span class="work-tag">REACT</span><span class="work-tag">FIREBASE</span><span class="work-tag">CSS</span>
-              </div>
-            </div>
-            <div class="work-card-footer">
-              <a class="work-link" href="https://github.com/Vineetsahoo/CollabTask" target="_blank" rel="noreferrer" aria-label="View CollabTask on GitHub">VIEW PROJECT <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="work-card reveal-on-scroll" role="listitem">
-            <div class="work-card-header work-card-header--yellow">
-              <span class="work-card-category">AI CHATBOT</span>
-              <span class="work-card-number">03</span>
-            </div>
-            <div class="work-card-body">
-              <h3 class="work-card-title">NEXT AI CHATBOT — NVIDIA</h3>
-              <p class="work-card-desc">A next-generation AI-powered chatbot built with NVIDIA technologies, delivering intelligent conversational experiences with advanced NLP and real-time response capabilities.</p>
-              <div class="work-card-tags">
-                <span class="work-tag">AI/ML</span><span class="work-tag">NVIDIA</span><span class="work-tag">NLP</span>
-              </div>
-            </div>
-            <div class="work-card-footer">
-              <a class="work-link" href="https://github.com/Vineetsahoo/Next-Ai-Chatbot---NVIDIA" target="_blank" rel="noreferrer" aria-label="View Next AI Chatbot on GitHub">VIEW PROJECT <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="work-card reveal-on-scroll" role="listitem">
-            <div class="work-card-header work-card-header--muted">
-              <span class="work-card-category">SECURITY</span>
-              <span class="work-card-number">04</span>
-            </div>
-            <div class="work-card-body">
-              <h3 class="work-card-title">PASSVAULT</h3>
-              <p class="work-card-desc">A secure password manager with encrypted storage, auto-generation, and a clean interface for managing credentials safely.</p>
-              <div class="work-card-tags">
-                <span class="work-tag">REACT</span><span class="work-tag">NODE.JS</span><span class="work-tag">ENCRYPTION</span>
-              </div>
-            </div>
-            <div class="work-card-footer">
-              <a class="work-link" href="https://github.com/Vineetsahoo/Passvault----New" target="_blank" rel="noreferrer" aria-label="View PassVault on GitHub">VIEW PROJECT <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════ WHY WORK WITH ME ═══════════════ -->
-    <section class="why-section" aria-label="Why work with me">
-      <div class="why-grid">
-        <!-- Left — accent hero panel -->
-        <div class="why-left">
-          <div class="why-dots" aria-hidden="true"></div>
-          <h2 class="why-title">Why work with me</h2>
-          <p class="why-subtitle">Everything you need — from idea to production, in one developer</p>
-          <a href="Vineet_Resume_Version3.pdf" class="why-cta" download>
-            DOWNLOAD RESUME
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          </a>
-        </div>
-
-        <!-- Right — benefits list -->
-        <div class="why-right">
-          <div class="why-benefits">
-            <div class="why-benefit reveal-on-scroll">
-              <div class="why-benefit-dot" aria-hidden="true"></div>
-              <div>
-                <h3 class="why-benefit-title">Full-Stack Ownership</h3>
-                <p class="why-benefit-desc">Frontend to backend to deployment — I handle the entire pipeline so you don't juggle multiple freelancers.</p>
-              </div>
-            </div>
-            <div class="why-benefit reveal-on-scroll">
-              <div class="why-benefit-dot" aria-hidden="true"></div>
-              <div>
-                <h3 class="why-benefit-title">Clean, Maintainable Code</h3>
-                <p class="why-benefit-desc">Well-structured, documented code that your future team can actually work with. No spaghetti, no shortcuts.</p>
-              </div>
-            </div>
-            <div class="why-benefit reveal-on-scroll">
-              <div class="why-benefit-dot" aria-hidden="true"></div>
-              <div>
-                <h3 class="why-benefit-title">Deadline-Driven Delivery</h3>
-                <p class="why-benefit-desc">15+ projects delivered on time. Clear communication, weekly updates, and zero surprises along the way.</p>
-              </div>
-            </div>
-            <div class="why-benefit reveal-on-scroll">
-              <div class="why-benefit-dot" aria-hidden="true"></div>
-              <div>
-                <h3 class="why-benefit-title">Design-Aware Development</h3>
-                <p class="why-benefit-desc">Pixel-perfect responsive builds with accessibility baked in. Your product looks great on every screen.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Zigzag chevron separator -->
-    <div class="zigzag-separator" aria-hidden="true"></div>
-
-    <!-- ═══════════════ CERTIFICATIONS SECTION ═══════════════ -->
-    <section class="showcase-section" id="showcase" aria-label="Certifications">
-      <div class="showcase-container">
-        <div class="showcase-header reveal-on-scroll">
-          <div class="showcase-header-line" aria-hidden="true"></div>
-          <h2 class="showcase-title">Certifications &amp; Courses</h2>
-          <a href="https://www.credly.com/users/vineet-sahoo.2f43007b" target="_blank" rel="noreferrer" class="btn btn--outline-dark">VIEW ALL CREDENTIALS</a>
-        </div>
-
-        <div class="showcase-grid">
-          <!-- Cert 1 -->
-          <article class="showcase-card reveal-on-scroll">
-            <div class="showcase-card-shadow" aria-hidden="true"></div>
-            <div class="showcase-card-inner">
-              <div class="showcase-card-img-wrap">
-                <span class="showcase-card-date">AI</span>
-                <div class="showcase-card-img" style="background: linear-gradient(135deg, #FF6B6B 0%, #ee5a5a 100%); display:flex; align-items:center; justify-content:center;">
-                  <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" opacity="0.25"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                </div>
-              </div>
-              <div class="showcase-card-body">
-                <h3 class="showcase-card-title">Oracle Cloud Infrastructure Certified AI Foundations Associate</h3>
-                <p class="showcase-card-desc">Comprehensive certification covering AI fundamentals, machine learning concepts, and Oracle Cloud AI services for building intelligent applications.</p>
-                <div class="showcase-card-author">
-                  <span>ORACLE — 2025</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Cert 2 -->
-          <article class="showcase-card reveal-on-scroll">
-            <div class="showcase-card-shadow" aria-hidden="true"></div>
-            <div class="showcase-card-inner">
-              <div class="showcase-card-img-wrap">
-                <span class="showcase-card-date">AI</span>
-                <div class="showcase-card-img" style="background: linear-gradient(135deg, #FFD93D 0%, #f0c830 100%); display:flex; align-items:center; justify-content:center;">
-                  <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" opacity="0.25"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                </div>
-              </div>
-              <div class="showcase-card-body">
-                <h3 class="showcase-card-title">AWS AI Practitioner</h3>
-                <p class="showcase-card-desc">Certification demonstrating knowledge of AI and machine learning concepts, AWS AI services, and best practices for implementing AI solutions on AWS.</p>
-                <div class="showcase-card-author">
-                  <span>AWS — 2026</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Cert 3 -->
-          <article class="showcase-card reveal-on-scroll">
-            <div class="showcase-card-shadow" aria-hidden="true"></div>
-            <div class="showcase-card-inner">
-              <div class="showcase-card-img-wrap">
-                <span class="showcase-card-date">CLOUD</span>
-                <div class="showcase-card-img" style="background: linear-gradient(135deg, #C4B5FD 0%, #beaffc 100%); display:flex; align-items:center; justify-content:center;">
-                  <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" opacity="0.25"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-                </div>
-              </div>
-              <div class="showcase-card-body">
-                <h3 class="showcase-card-title">AWS Cloud Practitioner</h3>
-                <p class="showcase-card-desc">Foundational certification covering AWS Cloud concepts, services, and terminology, including security, architecture, pricing, and support.</p>
-                <div class="showcase-card-author">
-                  <span>AWS — 2026</span>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════ BADGES & ACHIEVEMENTS ═══════════════ -->
-    <section class="testimonials-section" id="testimonials" aria-label="Badges and Achievements">
-      <div class="testimonials-header">
-        <h2 class="testimonials-title">Badges &amp; Achievements</h2>
-      </div>
-      <div class="testimonials-marquee-wrap">
-        <div class="testimonials-fade testimonials-fade--left" aria-hidden="true"></div>
-        <div class="testimonials-fade testimonials-fade--right" aria-hidden="true"></div>
-        <div class="testimonials-track" id="testimonials-track">
-          <!-- Badge 1 -->
-          <div class="testimonial-card">
-            <div class="testimonial-top">
-              <div class="testimonial-stars">⭐ CERTIFICATION</div>
-              <div class="testimonial-verified">Oracle</div>
-            </div>
-            <p class="testimonial-quote">Cloud Infrastructure Certified AI Foundations Associate</p>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">OCI</div>
-              <div>
-                <div class="testimonial-name">Oracle Cloud</div>
-                <div class="testimonial-role">Certified &amp; Trained</div>
-              </div>
-            </div>
-          </div>
-          <!-- Badge 2 -->
-          <div class="testimonial-card">
-            <div class="testimonial-top">
-              <div class="testimonial-stars">⭐ CERTIFICATION</div>
-              <div class="testimonial-verified">Oracle</div>
-            </div>
-            <p class="testimonial-quote">Cloud Infrastructure Certified Generative AI Professional</p>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">OCI</div>
-              <div>
-                <div class="testimonial-name">Oracle Cloud</div>
-                <div class="testimonial-role">Certified &amp; Trained</div>
-              </div>
-            </div>
-          </div>
-          <!-- Badge 3 -->
-          <div class="testimonial-card">
-            <div class="testimonial-top">
-              <div class="testimonial-stars">⭐ CERTIFICATION</div>
-              <div class="testimonial-verified">AWS</div>
-            </div>
-            <p class="testimonial-quote">AWS Cloud Practitioner</p>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">AWS</div>
-              <div>
-                <div class="testimonial-name">Amazon Web Services</div>
-                <div class="testimonial-role">Certified &amp; Trained</div>
-              </div>
-            </div>
-          </div>
-          <!-- Badge 4 -->
-          <div class="testimonial-card">
-            <div class="testimonial-top">
-              <div class="testimonial-stars">⭐ CERTIFICATION</div>
-              <div class="testimonial-verified">AWS</div>
-            </div>
-            <p class="testimonial-quote">AWS AI Practitioner</p>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">AWS</div>
-              <div>
-                <div class="testimonial-name">Amazon Web Services</div>
-                <div class="testimonial-role">Certified &amp; Trained</div>
-              </div>
-            </div>
-          </div>
-          <!-- Badge 5 -->
-          <div class="testimonial-card">
-            <div class="testimonial-top">
-              <div class="testimonial-stars">🎓 ACHIEVEMENT</div>
-              <div class="testimonial-verified">SRM</div>
-            </div>
-            <p class="testimonial-quote">Performance-Based Scholarship — CGPA: 9.89</p>
-            <div class="testimonial-author">
-              <div class="testimonial-avatar">SRM</div>
-              <div>
-                <div class="testimonial-name">SRM Institute of Science</div>
-                <div class="testimonial-role">B.Tech CSE (Software Eng.)</div>
-              </div>
-            </div>
-          </div>
-          <!-- Duplicates for infinite scroll -->
-          <div class="testimonial-card" aria-hidden="true">
-            <div class="testimonial-top"><div class="testimonial-stars">⭐ CERTIFICATION</div><div class="testimonial-verified">Oracle</div></div>
-            <p class="testimonial-quote">Cloud Infrastructure Certified AI Foundations Associate</p>
-            <div class="testimonial-author"><div class="testimonial-avatar">OCI</div><div><div class="testimonial-name">Oracle Cloud</div><div class="testimonial-role">Certified &amp; Trained</div></div></div>
-          </div>
-          <div class="testimonial-card" aria-hidden="true">
-            <div class="testimonial-top"><div class="testimonial-stars">⭐ CERTIFICATION</div><div class="testimonial-verified">Oracle</div></div>
-            <p class="testimonial-quote">Cloud Infrastructure Certified Generative AI Professional</p>
-            <div class="testimonial-author"><div class="testimonial-avatar">OCI</div><div><div class="testimonial-name">Oracle Cloud</div><div class="testimonial-role">Certified &amp; Trained</div></div></div>
-          </div>
-          <div class="testimonial-card" aria-hidden="true">
-            <div class="testimonial-top"><div class="testimonial-stars">⭐ CERTIFICATION</div><div class="testimonial-verified">AWS</div></div>
-            <p class="testimonial-quote">AWS Cloud Practitioner</p>
-            <div class="testimonial-author"><div class="testimonial-avatar">AWS</div><div><div class="testimonial-name">Amazon Web Services</div><div class="testimonial-role">Certified &amp; Trained</div></div></div>
-          </div>
-          <div class="testimonial-card" aria-hidden="true">
-            <div class="testimonial-top"><div class="testimonial-stars">⭐ CERTIFICATION</div><div class="testimonial-verified">AWS</div></div>
-            <p class="testimonial-quote">AWS AI Practitioner</p>
-            <div class="testimonial-author"><div class="testimonial-avatar">AWS</div><div><div class="testimonial-name">Amazon Web Services</div><div class="testimonial-role">Certified &amp; Trained</div></div></div>
-          </div>
-          <div class="testimonial-card" aria-hidden="true">
-            <div class="testimonial-top"><div class="testimonial-stars">🎓 ACHIEVEMENT</div><div class="testimonial-verified">SRM</div></div>
-            <p class="testimonial-quote">Performance-Based Scholarship — CGPA: 9.89</p>
-            <div class="testimonial-author"><div class="testimonial-avatar">SRM</div><div><div class="testimonial-name">SRM Institute of Science</div><div class="testimonial-role">B.Tech CSE (Software Eng.)</div></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════ CTA SECTION — "Ready to work together?" ═══════════════ -->
-    <section class="cta-section" id="contact" aria-label="Call to action">
-      <div class="cta-ping" aria-hidden="true"></div>
-      <div class="cta-card reveal-on-scroll">
-        <h2 class="cta-title">Ready to work together?</h2>
-        <p class="cta-subtitle">Let's build something bold. No regrets.</p>
-        <div class="cta-form">
-          <input type="email" class="cta-input" placeholder="Enter your email" aria-label="Email address" id="cta-email" />
-          <button class="cta-btn" type="button" id="cta-submit">GET STARTED</button>
-        </div>
-      </div>
-    </section>
-
-
-
-  </main>
-
-  <!-- ═══════════════ FOOTER ═══════════════ -->
-  <footer class="site-footer">
-    <div class="footer-container">
-      <div class="footer-brand">
-        <div class="footer-logo">Vineet Sahoo</div>
-        <p class="footer-copy">© 2026 Vineet Sahoo.</p>
-      </div>
-      <div class="footer-nav-wrap">
-        <a class="footer-nav-link" href="#home">Home</a>
-        <a class="footer-nav-link" href="#about">About</a>
-        <a class="footer-nav-link" href="#work">Work</a>
-        <a class="footer-nav-link" href="#showcase">Certifications</a>
-        <a class="footer-nav-link" href="#contact">Contact</a>
-        <a class="footer-nav-link" href="#">Privacy Policy</a>
-        <a class="footer-nav-link" href="#">Terms of Service</a>
-      </div>
-      <div class="footer-social">
-        <a class="footer-social-icon" href="https://x.com/VineetSaho63046" target="_blank" rel="noreferrer" aria-label="X / Twitter">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.847h-7.406l-5.8-7.584-6.634 7.584H.478l8.6-9.83L0 1.153h7.594l5.243 6.932 6.064-6.932zm-1.291 19.494h2.039L6.486 3.24H4.298L17.61 20.647z"/></svg>
-        </a>
-        <a class="footer-social-icon" href="https://www.linkedin.com/in/vineet-sahoo-81b022311/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452H16.89v-5.569c0-1.328-.027-3.037-1.85-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.347V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.371 4.267 5.456v6.285zM5.337 7.433a2.063 2.063 0 11.001-4.126 2.063 2.063 0 01-.001 4.126zM7.119 20.452H3.553V9h3.566v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.226.792 24 1.771 24h20.451C23.2 24 24 23.226 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </a>
-        <a class="footer-social-icon" href="https://github.com/Vineetsahoo" target="_blank" rel="noreferrer" aria-label="GitHub">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-        </a>
-        <a class="footer-social-icon" href="https://www.instagram.com/sahoo_era/" target="_blank" rel="noreferrer" aria-label="Instagram">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        </a>
+      </article>
+      <article class="n-scene s2">
+        <div class="n-copy"><p class="time" data-d=".12">22<b>:</b>30</p><h3>Small steps, lights on.</h3><p class="q">“One small change. Every test I trust turns green, one window at a time.”</p><p class="n-note"><span id="count">144</span> of 144 tests lit. That is GhostCred’s suite.</p></div>
+        <div class="city" aria-hidden="true"><div class="tower" data-d=".1" style="--c:6;--h:.72"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tower" data-d=".2" style="--c:6;--h:1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tower" data-d=".34" style="--c:5;--h:.56"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      </article>
+      <article class="n-scene s3">
+        <div class="n-copy"><p class="time" data-d=".12">23<b>:</b>40</p><h3>The push.</h3><p class="q">“This is where my pulse climbs. So I never press it without a way back.”</p><p class="n-note">CI/CD, containers and cloud. Roll out, roll back if it fails.</p></div>
+        <div class="n-art ship"><svg data-d=".12" viewBox="-300 -300 600 600" aria-hidden="true"><circle r="118"/><circle r="168"/><circle r="222"/><circle r="284"/></svg><button id="ship" type="button" data-d=".3">Ship</button><button id="rollback" type="button" data-d=".55">Roll back</button></div>
+      </article>
+      <article class="n-scene s4">
+        <div class="n-copy"><p class="time gold" data-d=".12">06<b>:</b>12</p><h3>Then, quiet.</h3><p class="q">“Morning. The graphs are flat. Nothing is on fire.”</p><p class="n-note">Prometheus and Grafana on the dashboard, then fix what breaks.</p></div>
+        <div class="n-art"><div class="frame" aria-hidden="true"></div><div class="quiet" data-d=".34" aria-hidden="true"><p>All quiet</p><svg viewBox="0 0 220 60"><path d="M0 12H220M0 34H220"/><path class="l" d="M0 34H78L94 30L108 39L122 34H220"/></svg></div></div>
+      </article>
     </div>
-  </footer>
+    <p class="n-end">Most of the job is <em>the quiet part.</em></p>
+  </div>
+</section>
 
-  <script src="script.js" defer></script>
+<section class="about" id="about" data-tone="dark" aria-labelledby="about-h">
+  <div class="lanyard">
+    <svg class="band" aria-hidden="true"><path/><path/><path/></svg>
+    <div class="badge">
+      <div class="face front"><span class="slit"></span><img src="/img/vineet.webp" width="520" height="520" loading="lazy" draggable="false" alt="Vineet Sahoo taking a photo in a mirror, wearing glasses and a black band-collar shirt."><strong>Vineet Sahoo</strong><span class="role">Full-stack and DevOps</span><span class="b-foot"><span>Chennai</span><span>All access</span></span></div>
+      <div class="face rear"><span class="slit"></span><p>If it breaks, it should tell me <em>first</em>.</p><span class="b-mark"></span></div>
+    </div>
+    <button class="b-flip" type="button" aria-pressed="false">Flip the badge</button>
+  </div>
+  <div class="a-copy">
+    <h2 id="about-h">The person <em>on call</em>.</h2>
+    <p class="say">I’m a full-stack developer and DevOps engineer in Chennai. I build web apps, then the pipelines, security checks and monitoring that keep them running, and tell me when they stop.</p>
+    <div class="yaml"><p class="y-top"><span>profile.yaml</span><span class="ok">valid</span></p><dl>
+      <div><dt>studying</dt><dd>B.Tech CSE, Software Engineering, SRM Institute of Science and Technology, since 2023</dd></div>
+      <div><dt>focus</dt><dd>ci/cd, security, monitoring</dd></div>
+      <div><dt>certs</dt><dd>AWS Cloud Practitioner, AWS AI Practitioner</dd></div>
+      <div><dt>open_to</dt><dd>internships, projects</dd></div></dl></div>
+  </div>
+</section>
+
+<div class="day" id="morning"><div class="d-stage"><div class="birds" aria-hidden="true"><svg viewBox="0 0 40 14"><path d="M1 9Q10 0 20 10Q30 0 39 9"/></svg><svg viewBox="0 0 40 14"><path d="M1 9Q10 0 20 10Q30 0 39 9"/></svg><svg viewBox="0 0 40 14"><path d="M1 9Q10 0 20 10Q30 0 39 9"/></svg><svg viewBox="0 0 40 14"><path d="M1 9Q10 0 20 10Q30 0 39 9"/></svg><svg viewBox="0 0 40 14"><path d="M1 9Q10 0 20 10Q30 0 39 9"/></svg><svg viewBox="0 0 40 14"><path d="M1 9Q10 0 20 10Q30 0 39 9"/></svg></div><p class="d-cap">By morning it’s running, tested and watched.</p><p class="d-clock" aria-hidden="true"><b>07:00</b><span>Morning</span></p></div></div>
+
+<section class="stack" id="stack" data-tone="dark" aria-labelledby="stack-h">
+  <header class="head"><h2 id="stack-h">The <em>toolkit,</em> as a route.</h2><p>Fourteen tools, read as a map: write it, ship it, watch it, and send whatever breaks back to the start.</p></header>
+  <div class="map"><div class="m-in"><svg viewBox="0 0 1600 690" aria-hidden="true"></svg><ol></ol></div><p class="m-read" aria-live="polite"></p></div>
+</section>
+
+<div class="day" id="golden"><div class="d-stage"><p class="d-cap">By golden hour it’s shipped, and still holding.</p><p class="d-clock" aria-hidden="true"><b>07:00</b><span>Morning</span></p></div></div>
+
+<section class="record" id="record" data-tone="dark" aria-labelledby="rec-h">
+  <div class="award">
+    <div class="hang"><i class="ribbon" aria-hidden="true"></i><svg class="medal" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9B5"/><stop offset=".35" stop-color="#F2A93B"/><stop offset=".6" stop-color="#B8721A"/><stop offset="1" stop-color="#FFD27A"/></linearGradient><radialGradient id="face" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#FFDF9C"/><stop offset=".5" stop-color="#F2A93B"/><stop offset="1" stop-color="#B96F18"/></radialGradient><path id="arc" d="M200 200m-139 0a139 139 0 1 1 278 0a139 139 0 1 1 -278 0"/><clipPath id="mc"><circle cx="200" cy="200" r="190"/></clipPath></defs><circle cx="200" cy="200" r="192" fill="url(#gold)"/><g stroke="#8a5212" stroke-width="2.500"><path d="M200 22V30" transform="rotate(0 200 200)"/><path d="M200 22V30" transform="rotate(5 200 200)"/><path d="M200 22V30" transform="rotate(10 200 200)"/><path d="M200 22V30" transform="rotate(15 200 200)"/><path d="M200 22V30" transform="rotate(20 200 200)"/><path d="M200 22V30" transform="rotate(25 200 200)"/><path d="M200 22V30" transform="rotate(30 200 200)"/><path d="M200 22V30" transform="rotate(35 200 200)"/><path d="M200 22V30" transform="rotate(40 200 200)"/><path d="M200 22V30" transform="rotate(45 200 200)"/><path d="M200 22V30" transform="rotate(50 200 200)"/><path d="M200 22V30" transform="rotate(55 200 200)"/><path d="M200 22V30" transform="rotate(60 200 200)"/><path d="M200 22V30" transform="rotate(65 200 200)"/><path d="M200 22V30" transform="rotate(70 200 200)"/><path d="M200 22V30" transform="rotate(75 200 200)"/><path d="M200 22V30" transform="rotate(80 200 200)"/><path d="M200 22V30" transform="rotate(85 200 200)"/><path d="M200 22V30" transform="rotate(90 200 200)"/><path d="M200 22V30" transform="rotate(95 200 200)"/><path d="M200 22V30" transform="rotate(100 200 200)"/><path d="M200 22V30" transform="rotate(105 200 200)"/><path d="M200 22V30" transform="rotate(110 200 200)"/><path d="M200 22V30" transform="rotate(115 200 200)"/><path d="M200 22V30" transform="rotate(120 200 200)"/><path d="M200 22V30" transform="rotate(125 200 200)"/><path d="M200 22V30" transform="rotate(130 200 200)"/><path d="M200 22V30" transform="rotate(135 200 200)"/><path d="M200 22V30" transform="rotate(140 200 200)"/><path d="M200 22V30" transform="rotate(145 200 200)"/><path d="M200 22V30" transform="rotate(150 200 200)"/><path d="M200 22V30" transform="rotate(155 200 200)"/><path d="M200 22V30" transform="rotate(160 200 200)"/><path d="M200 22V30" transform="rotate(165 200 200)"/><path d="M200 22V30" transform="rotate(170 200 200)"/><path d="M200 22V30" transform="rotate(175 200 200)"/><path d="M200 22V30" transform="rotate(180 200 200)"/><path d="M200 22V30" transform="rotate(185 200 200)"/><path d="M200 22V30" transform="rotate(190 200 200)"/><path d="M200 22V30" transform="rotate(195 200 200)"/><path d="M200 22V30" transform="rotate(200 200 200)"/><path d="M200 22V30" transform="rotate(205 200 200)"/><path d="M200 22V30" transform="rotate(210 200 200)"/><path d="M200 22V30" transform="rotate(215 200 200)"/><path d="M200 22V30" transform="rotate(220 200 200)"/><path d="M200 22V30" transform="rotate(225 200 200)"/><path d="M200 22V30" transform="rotate(230 200 200)"/><path d="M200 22V30" transform="rotate(235 200 200)"/><path d="M200 22V30" transform="rotate(240 200 200)"/><path d="M200 22V30" transform="rotate(245 200 200)"/><path d="M200 22V30" transform="rotate(250 200 200)"/><path d="M200 22V30" transform="rotate(255 200 200)"/><path d="M200 22V30" transform="rotate(260 200 200)"/><path d="M200 22V30" transform="rotate(265 200 200)"/><path d="M200 22V30" transform="rotate(270 200 200)"/><path d="M200 22V30" transform="rotate(275 200 200)"/><path d="M200 22V30" transform="rotate(280 200 200)"/><path d="M200 22V30" transform="rotate(285 200 200)"/><path d="M200 22V30" transform="rotate(290 200 200)"/><path d="M200 22V30" transform="rotate(295 200 200)"/><path d="M200 22V30" transform="rotate(300 200 200)"/><path d="M200 22V30" transform="rotate(305 200 200)"/><path d="M200 22V30" transform="rotate(310 200 200)"/><path d="M200 22V30" transform="rotate(315 200 200)"/><path d="M200 22V30" transform="rotate(320 200 200)"/><path d="M200 22V30" transform="rotate(325 200 200)"/><path d="M200 22V30" transform="rotate(330 200 200)"/><path d="M200 22V30" transform="rotate(335 200 200)"/><path d="M200 22V30" transform="rotate(340 200 200)"/><path d="M200 22V30" transform="rotate(345 200 200)"/><path d="M200 22V30" transform="rotate(350 200 200)"/><path d="M200 22V30" transform="rotate(355 200 200)"/></g><circle cx="200" cy="200" r="166" fill="#0f1c38"/><circle cx="200" cy="200" r="122" fill="url(#face)" stroke="#FFE3A3" stroke-width="3"/><text class="m-arc"><textPath href="#arc" textLength="858">BEST DEVOPS PROJECT ★ 2026 ★ DEPARTMENT OF NWC ★ </textPath></text><g fill="#8f5511"><ellipse cx="157" cy="281" rx="6.500" ry="17" transform="rotate(-34 157 281)"/><ellipse cx="132" cy="262" rx="6.500" ry="17" transform="rotate(-14 132 262)"/><ellipse cx="115" cy="234" rx="6.500" ry="17" transform="rotate(6 115 234)"/><ellipse cx="108" cy="203" rx="6.500" ry="17" transform="rotate(26 108 203)"/><ellipse cx="113" cy="172" rx="6.500" ry="17" transform="rotate(46 113 172)"/><ellipse cx="128" cy="143" rx="6.500" ry="17" transform="rotate(66 128 143)"/><ellipse cx="151" cy="122" rx="6.500" ry="17" transform="rotate(86 151 122)"/><ellipse cx="243" cy="281" rx="6.500" ry="17" transform="rotate(34 243 281)"/><ellipse cx="268" cy="262" rx="6.500" ry="17" transform="rotate(14 268 262)"/><ellipse cx="285" cy="234" rx="6.500" ry="17" transform="rotate(-6 285 234)"/><ellipse cx="292" cy="203" rx="6.500" ry="17" transform="rotate(-26 292 203)"/><ellipse cx="287" cy="172" rx="6.500" ry="17" transform="rotate(-46 287 172)"/><ellipse cx="272" cy="143" rx="6.500" ry="17" transform="rotate(-66 272 143)"/><ellipse cx="249" cy="122" rx="6.500" ry="17" transform="rotate(-86 249 122)"/></g><g transform="translate(200 196) rotate(-8)"><path fill="#0f1c38" d="M-56 6L58 -40L22 44L-2 20Z"/><path fill="#33507f" d="M58 -40L-2 20L-6 46L10 32Z"/></g><g clip-path="url(#mc)"><path class="sheen" d="M-240 440L-40 -40H60L-140 440Z"/></g></svg></div>
+    <div class="aw-t"><time datetime="2026">2026</time><h3>Best DevOps Project 2026</h3><p>Department of NWC, for Mora AI</p></div>
+  </div>
+  <div class="earned">
+    <h2 id="rec-h">The <em>record</em>.</h2>
+    <ol>
+      <li><svg class="pin" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="pc1"><path d="M60 7L106 33.500V86.500L60 113L14 86.500V33.500Z"/></clipPath></defs><g fill="#14284f" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round"><path d="M60 7L106 33.500V86.500L60 113L14 86.500V33.500Z"/></g><path fill="#FFD27A" d="M60 27C63 48 70 55 91 58C70 61 63 68 60 89C57 68 50 61 29 58C50 55 57 48 60 27Z"/><path fill="#9CC6F5" d="M85 28C86 35 88 37 95 38C88 39 86 41 85 48C84 41 82 39 75 38C82 37 84 35 85 28ZM37 76C38 81 39 82 44 83C39 84 38 85 37 90C36 85 35 84 30 83C35 82 36 81 37 76Z"/><g clip-path="url(#pc1)"><path class="sheen" d="M-60 130L0 -10H26L-34 130Z"/></g></svg><div><time datetime="2026-03">March 2026</time><h3>AWS AI Practitioner</h3><p>Amazon Web Services certification</p></div></li>
+      <li><svg class="pin" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="pc2"><path d="M60 7L106 33.500V86.500L60 113L14 86.500V33.500Z"/></clipPath></defs><g fill="#3f7fd0" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round"><path d="M60 7L106 33.500V86.500L60 113L14 86.500V33.500Z"/></g><path fill="#EDEBE4" d="M41 80A16 16 0 0 1 39 48A23 23 0 0 1 82 46A17.500 17.500 0 0 1 82 80Z"/><path fill="none" stroke="#14284f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M60 71V52M52 59L60 51L68 59"/><g clip-path="url(#pc2)"><path class="sheen" d="M-60 130L0 -10H26L-34 130Z"/></g></svg><div><time datetime="2026-03">March 2026</time><h3>AWS Cloud Practitioner</h3><p>Amazon Web Services certification</p></div></li>
+      <li><svg class="pin" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="pc3"><rect x="11" y="17" width="98" height="86" rx="16"/></clipPath></defs><g fill="#0B1220" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round"><rect x="11" y="17" width="98" height="86" rx="16"/></g><path fill="#22335c" d="M14 33A13 13 0 0 1 27 20H93A13 13 0 0 1 106 33V37H14Z"/><g fill="#F2A93B"><circle cx="28" cy="29" r="3.500"/><circle cx="39" cy="29" r="3.500"/></g><path fill="none" stroke="#FFD27A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M31 54L45 67L31 80M56 81H80"/><g clip-path="url(#pc3)"><path class="sheen" d="M-60 130L0 -10H26L-34 130Z"/></g></svg><div><time datetime="2025-06">June to September 2025</time><h3>Linux system administration trainee</h3><p>AR Network Nuts</p></div></li>
+      <li><svg class="pin" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="pc4"><circle cx="60" cy="60" r="50"/></clipPath></defs><g fill="#a94a2a" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round"><circle cx="60" cy="60" r="50"/></g><g stroke="#FFD27A" stroke-width="4" stroke-linecap="round"><path d="M60 19V27M31 31L36 37M89 31L84 37M20 57H27M100 57H93"/></g><path fill="#EDEBE4" d="M60 92C38 77 31 66 31 55A15 15 0 0 1 60 49A15 15 0 0 1 89 55C89 66 82 77 60 92Z"/><g clip-path="url(#pc4)"><path class="sheen" d="M-60 130L0 -10H26L-34 130Z"/></g></svg><div><time datetime="2025-06">June 2025</time><h3>Youth for Change volunteer</h3><p>CHD India</p></div></li>
+      <li><svg class="pin" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="pc5"><path d="M60 8C78 18 92 20 106 20C108 62 96 94 60 113C24 94 12 62 14 20C28 20 42 18 60 8Z"/></clipPath></defs><g fill="#4a3a78" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round"><path d="M60 8C78 18 92 20 106 20C108 62 96 94 60 113C24 94 12 62 14 20C28 20 42 18 60 8Z"/></g><path fill="#EDEBE4" d="M41 42H79C93 42 98 60 97 73C96 82 86 83 81 75L76 68H44L39 75C34 83 24 82 23 73C22 60 27 42 41 42Z"/><path stroke="#4a3a78" stroke-width="5" stroke-linecap="round" d="M43 49V61M37 55H49"/><circle cx="73" cy="59" r="3.800" fill="#C8651F"/><circle cx="82" cy="51" r="3.800" fill="#F2A93B"/><g clip-path="url(#pc5)"><path class="sheen" d="M-60 130L0 -10H26L-34 130Z"/></g></svg><div><time datetime="2025-04">April 2025</time><h3>Software engineering virtual program</h3><p>Electronic Arts, via Forage</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<div class="words" aria-hidden="true"><p><span>Scope · Build · Ship · Watch · Scope · Build · Ship · Watch · Scope · Build · Ship · Watch · Scope · Build · Ship · Watch · </span></p><p><span>Watch · Ship · Build · Scope · Watch · Ship · Build · Scope · Watch · Ship · Build · Scope · Watch · Ship · Build · Scope · </span></p></div>
+
+<section class="contact" id="contact" data-tone="dark" aria-labelledby="con-h">
+  <div class="radar" aria-hidden="true"><i></i><i></i><i></i></div>
+  <h2 id="con-h">Send a <em>signal</em>.</h2>
+  <p class="lede">Open to internships, projects and a conversation about DevOps. It’s <span id="ist">evening</span> in Chennai, and I write back.</p>
+  <div class="mail"><a href="mailto:vineetsahoo3@gmail.com">vineetsahoo3@gmail.com</a><button class="btn" id="copy" type="button" data-magnet>Copy address</button></div>
+  <footer><a class="link" href="https://github.com/Vineetsahoo" target="_blank" rel="noopener">GitHub</a><a class="link" href="https://www.linkedin.com/in/vineet-sahoo-81b022311/" target="_blank" rel="noopener">LinkedIn</a><span>© 2026 Vineet Sahoo</span></footer>
+</section>
+
+</main>
+<script type="module" src="/src/main.js"></script>
 </body>
 </html>

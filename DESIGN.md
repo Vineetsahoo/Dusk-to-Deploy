@@ -1,0 +1,19 @@
+# Design: one night, one deploy
+
+**Idea.** The page is a day at a lake. A single live scene (`world.js`) sits behind everything, and scrolling moves the clock: dusk at the hero, night through Process, sunrise, morning, midday, golden hour, dusk at the record, night again at Contact. All depth and colour come from that one place.
+
+**Colour.** Ink `#0B1220`, bone `#EDEBE4`, amber `#F2A93B`, butter `#FFD27A`, copper `#C8651F`, blue `#7FB2F0`, ice `#9CC6F5`. Amber is the light source: lamps, windows, pulse, medal, sun.
+
+**Type.** Space Grotesk (headings, body), Instrument Serif (quotes, captions, one accent word per heading), JetBrains Mono (data), Anton (loader only).
+
+**Scenes**
+- `loader.js`: about 2.6 seconds. A meadow in the hero's own dusk colours, a small monitor that boots, then its VS logo grows off the glass and flies into the nav bar. Any click, key or scroll jumps to the logo.
+- `night.js`: Process walks sideways. `data-d` sets each layer's depth. The pulse and paper boat run along the water; the window opens to full screen at sunrise.
+- `route.js`: the toolkit as a still transit map. Four lines, fourteen stops; pointing at one names its job and projects. On phones it is one vertical line.
+- Record: one gold medal on a ribbon for the award, five enamel pins for certifications and training.
+- Folders: pin under the header and stack at every size; `--seat` is the pin position, `--gap` the scroll between them.
+- `badge.js`, `sundial.js`, `watch.js`: badge, navigation, chronograph.
+
+**Performance.** Noise is a texture, ridgelines are computed per column, hidden pixels are skipped, and the backdrop lowers its own resolution if a machine falls behind.
+
+**Reduced motion.** No loader, pinning or parallax. Every scene is laid out still, with all text visible.

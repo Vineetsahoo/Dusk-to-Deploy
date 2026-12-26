@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vineet Sahoo — Creative Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Vineet Sahoo — Full-stack developer crafting bold, user-focused web applications with clean architecture and scalable design." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&display=block"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════ SCREEN LOADER ═══════════════ -->
+  <div class="screen-loader" id="screen-loader" aria-label="Loading" role="status">
+    <div>
+      <div class="loader-blocks" aria-hidden="true">
+        <span class="loader-block"></span>
+        <span class="loader-block"></span>
+        <span class="loader-block"></span>
+      </div>
+      <p class="loader-text">LOADING…</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════ HEADER / NAV ═══════════════ -->
+  <header class="site-header" id="home">
+    <a class="logo" href="#home">VINEET SAHOO</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link" href="#about">ABOUT</a>
+      <a class="nav-link" href="#work">WORK</a>
+      <a class="nav-link" href="#showcase">SHOWCASE</a>
+      <a class="nav-link" href="#contact">CONTACT</a>
+      <a class="nav-link nav-link--cta" href="#contact">LET'S TALK →</a>
+    </nav>
+    <button class="hamburger" id="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+  </header>
+
+  <!-- Mobile nav overlay -->
+  <div class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a class="mobile-nav-link" href="#about" data-nav-close>ABOUT</a>
+    <a class="mobile-nav-link" href="#work" data-nav-close>WORK</a>
+    <a class="mobile-nav-link" href="#showcase" data-nav-close>SHOWCASE</a>
+    <a class="mobile-nav-link" href="#contact" data-nav-close>CONTACT</a>
+    <a class="mobile-nav-link mobile-nav-link--cta" href="#contact" data-nav-close>LET'S TALK →</a>
+  </div>
+
+  <main>
+
+    <!-- ═══════════════ HERO SECTION ═══════════════ -->
+    <section class="hero" aria-label="Introduction">
+      <!-- Dot pattern overlay -->
+      <div class="hero-dots" aria-hidden="true"></div>
+
+      <!-- Floating decorative shapes -->
+      <div class="hero-shapes" aria-hidden="true">
+        <div class="hero-shape hero-shape--circle"></div>
+        <div class="hero-shape hero-shape--zigzag">
+          <svg width="120" height="40" viewBox="0 0 120 40" fill="none"><path d="M0 20L15 5l15 15L45 5l15 15L75 5l15 15L105 5l15 15" stroke="#000" stroke-width="4" fill="none"/></svg>
+        </div>
+        <div class="hero-shape hero-shape--plus">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="18" y="0" width="12" height="48" fill="#FF6B6B" stroke="#000" stroke-width="3"/><rect x="0" y="18" width="48" height="12" fill="#FF6B6B" stroke="#000" stroke-width="3"/></svg>
+        </div>
+        <div class="hero-shape hero-shape--arrow">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><path d="M10 50L50 10M50 10H20M50 10v30" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="hero-shape hero-shape--donut"></div>
+      </div>
+
+      <div class="hero-container">
+        <div class="hero-content">
+          <h1 class="hero-title">
+            <span class="hero-title-line hero-title-line--1">
+              <span class="hero-sticker hero-sticker--white">I Build
+                <span class="hero-sticker-star" aria-hidden="true">
+                  <svg width="48" height="48" viewBox="0 0 64 64" fill="none"><path d="M32 0l8 24h24l-20 14 8 26-20-14-20 14 8-26L0 24h24z" fill="#FFD93D" stroke="#000" stroke-width="3"/></svg>
+                </span>
+              </span>
+            </span>
+            <span class="hero-title-line hero-title-line--2">
+              <span class="hero-sticker hero-sticker--yellow">digital experiences</span>
+            </span>
+            <span class="hero-title-line hero-title-line--3">
+              <span class="hero-sticker hero-sticker--accent">that matter.</span>
+            </span>
+          </h1>
+
+          <div class="hero-bottom">
+            <div class="hero-desc-card">
+              <!-- Bouncing star badge -->
+              <div class="hero-star-badge" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="black" stroke-width="2">
+                  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>
+                </svg>
+              </div>
+              <p class="hero-desc">
+                Full-stack developer with 3 years of experience, crafting clean systems
+                and user-focused web applications. From ideation to deployment — performance,
+                usability, and maintainable code across 15+ projects.
+              </p>
+              <div class="hero-btns">
+                <a href="#work" class="btn btn--primary">VIEW MY WORK
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+                <a href="#contact" class="btn btn--outline">GET IN TOUCH</a>
+              </div>
+            </div>
+
+            <!-- Decorative rotated panel -->
+            <div class="hero-deco-panel" aria-hidden="true">
+              <span class="hero-deco-bg-text">#1</span>
+              <div class="hero-deco-inner">
+                <div class="hero-deco-label-dark">Creative</div>
+                <div class="hero-deco-label-accent">Developer</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ SKILLS MARQUEE ═══════════════ -->
+    <section class="skills-section" aria-label="Technical skills">
+      <h2 class="sr-only">Core Skills</h2>
+      <div class="skills-marquee">
+        <div class="skills-track">
+          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/html5/000000" alt="" loading="lazy" /><span class="skill-name">HTML5</span></span>
+          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/css/000000" alt="" loading="lazy" /><span class="skill-name">CSS3</span></span>
+          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/javascript/000000" alt="" loading="lazy" /><span class="skill-name">JavaScript</span></span>
+          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/typescript/000000" alt="" loading="lazy" /><span class="skill-name">TypeScript</span></span>
+          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/react/000000" alt="" loading="lazy" /><span class="skill-name">React</span></span>
+          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/nodedotjs/000000" alt="" loading="lazy" /><span class="skill-name">Node.js</span></span>
+          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/mongodb/000000" alt="" loading="lazy" /><span class="skill-name">MongoDB</span></span>
+          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/git/000000" alt="" loading="lazy" /><span class="skill-name">Git</span></span>          
+          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/kubernetes/000000" alt="" loading="lazy" /><span class="skill-name">Kubernetes</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ ABOUT SECTION ═══════════════ -->
+    <section class="about-section" id="about" aria-label="About me">
+      <div class="about-container">
+        <div class="about-header reveal-on-scroll">
+          <span class="badge-label">WHO AM I</span>
+          <h2 class="about-title">HELLO<br />THERE !!</h2>
+        </div>
+
+        <div class="about-hero reveal-on-scroll">
+          <div class="about-media">
+            <div class="about-photo-wrapper">
+              <img class="about-photo" src="Profile_Pic.jpeg" alt="Portrait of Vineet Sahoo" loading="lazy" />
+            </div>
+            <span class="about-photo-badge">DEV SINCE 2023</span>
+          </div>
+
+          <div class="about-content">
+            <h3 class="about-content-title">BUILDING<br />THE WEB.</h3>
+            <p class="about-body">
+              I am a developer with 3 years of experience building practical, user-focused web
+              applications. I enjoy turning ideas into reliable products with clean architecture,
+              intuitive UI, and scalable backend logic.
+            </p>
+            <p class="about-body">
+              From planning to deployment, I focus on performance, usability, and maintainable code.
+              Across 15+ projects, I have worked on productivity tools, security-focused apps, and
+              sustainability solutions that are responsive and production-ready.
+            </p>
+            <ul class="about-stats" aria-label="Experience highlights">
+              <li class="stat-badge">★ 15+ PROJECTS</li>
+              <li class="stat-badge">★ 3 YEARS EXPERIENCE</li>
+              <li class="stat-badge">★ WEB APPS &amp; PRODUCTS</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills-section" aria-label="Tools and platforms skills">
+      <h2 class="sr-only">Tools and Platforms</h2>
+      <div class="skills-marquee skills-marquee--reverse">
+        <div class="skills-track">
+          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/github/000000" alt="" loading="lazy" /><span class="skill-name">GitHub</span></span>
+          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/ansible/000000" alt="" loading="lazy" /><span class="skill-name">Ansible</span></span>
+          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/npm/000000" alt="" loading="lazy" /><span class="skill-name">NPM</span></span>
+          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/terraform/000000" alt="" loading="lazy" /><span class="skill-name">Terraform</span></span>
+          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/firebase/000000" alt="" loading="lazy" /><span class="skill-name">Firebase</span></span>
+          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/vercel/000000" alt="" loading="lazy" /><span class="skill-name">Vercel</span></span>
+          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/docker/000000" alt="" loading="lazy" /><span class="skill-name">Docker</span></span>
+          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/figma/000000" alt="" loading="lazy" /><span class="skill-name">Figma</span></span>
+          <span class="skill-item"><img class="skill-icon" src="https://cdn.simpleicons.org/jenkins/000000" alt="" loading="lazy" /><span class="skill-name">Jenkins</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ PROJECTS / WORK SECTION ═══════════════ -->
+    <section class="work-section" id="work" aria-label="Selected works">
+      <div class="work-container">
+        <div class="section-header reveal-on-scroll">
+          <div class="section-header-line" aria-hidden="true"></div>
+          <h2 class="section-title">SELECTED <span class="section-title-stroke">WORKS</span></h2>
+          <a href="https://github.com/Vineetsahoo" target="_blank" rel="noopener noreferrer" class="section-subtitle github-link"> CURATED PROJECTS </a>
+        </div>
+
+        <div class="works-grid" role="list" aria-label="Project cards">
+          <article class="work-card reveal-on-scroll" role="listitem">
+            <div class="work-card-header work-card-header--accent">
+              <span class="work-card-category">AI & DevOps</span>
+              <span class="work-card-number">01</span>
+            </div>
+            <div class="work-card-body">
+              <h3 class="work-card-title">AI-DRIVEN CI/CD RCA DASHBOARD</h3>
+              <p class="work-card-desc">An intelligent dashboard powered by AI for Root Cause Analysis in CI/CD pipelines, automating failure diagnosis and providing actionable insights for faster deployments.</p>
+              <div class="work-card-tags">
+                <span class="work-tag">AI/ML</span><span class="work-tag">CI/CD</span><span class="work-tag">DEVOPS</span>
+              </div>
+            </div>
+            <div class="work-card-footer">
+              <a class="work-link" href="https://github.com/Vineetsahoo/AI-Driven-CI-CD-RCA-Dashboard" target="_blank" rel="noreferrer" aria-label="View AI-Driven CI/CD RCA Dashboard on GitHub">VIEW PROJECT <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="work-card reveal-on-scroll" role="listitem">
+            <div class="work-card-header work-card-header--yellow">
+              <span class="work-card-category">COLLABORATION</span>
+              <span class="work-card-number">02</span>
+            </div>
+            <div class="work-card-body">
+              <h3 class="work-card-title">COLLABTASK</h3>
+              <p class="work-card-desc">A real-time team collaboration platform for task management, communication, and project tracking with role-based access.</p>
+              <div class="work-card-tags">
+                <span class="work-tag">REACT</span><span class="work-tag">FIREBASE</span><span class="work-tag">CSS</span>
+              </div>
+            </div>
+            <div class="work-card-footer">
+              <a class="work-link" href="https://github.com/Vineetsahoo/CollabTask" target="_blank" rel="noreferrer" aria-label="View CollabTask on GitHub">VIEW PROJECT <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="work-card reveal-on-scroll" role="listitem">
+            <div class="work-card-header work-card-header--yellow">
+              <span class="work-card-category">AI CHATBOT</span>
+              <span class="work-card-number">03</span>
+            </div>
+            <div class="work-card-body">
+              <h3 class="work-card-title">NEXT AI CHATBOT — NVIDIA</h3>
+              <p class="work-card-desc">A next-generation AI-powered chatbot built with NVIDIA technologies, delivering intelligent conversational experiences with advanced NLP and real-time response capabilities.</p>
+              <div class="work-card-tags">
+                <span class="work-tag">AI/ML</span><span class="work-tag">NVIDIA</span><span class="work-tag">NLP</span>
+              </div>
+            </div>
+            <div class="work-card-footer">
+              <a class="work-link" href="https://github.com/Vineetsahoo/Next-Ai-Chatbot---NVIDIA" target="_blank" rel="noreferrer" aria-label="View Next AI Chatbot on GitHub">VIEW PROJECT <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="work-card reveal-on-scroll" role="listitem">
+            <div class="work-card-header work-card-header--muted">
+              <span class="work-card-category">SECURITY</span>
+              <span class="work-card-number">04</span>
+            </div>
+            <div class="work-card-body">
+              <h3 class="work-card-title">PASSVAULT</h3>
+              <p class="work-card-desc">A secure password manager with encrypted storage, auto-generation, and a clean interface for managing credentials safely.</p>
+              <div class="work-card-tags">
+                <span class="work-tag">REACT</span><span class="work-tag">NODE.JS</span><span class="work-tag">ENCRYPTION</span>
+              </div>
+            </div>
+            <div class="work-card-footer">
+              <a class="work-link" href="https://github.com/Vineetsahoo/Passvault----New" target="_blank" rel="noreferrer" aria-label="View PassVault on GitHub">VIEW PROJECT <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ WHY WORK WITH ME ═══════════════ -->
+    <section class="why-section" aria-label="Why work with me">
+      <div class="why-grid">
+        <!-- Left — accent hero panel -->
+        <div class="why-left">
+          <div class="why-dots" aria-hidden="true"></div>
+          <h2 class="why-title">Why work with me</h2>
+          <p class="why-subtitle">Everything you need — from idea to production, in one developer</p>
+          <a href="Vineet_Resume_Version3.pdf" class="why-cta" download>
+            DOWNLOAD RESUME
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </a>
+        </div>
+
+        <!-- Right — benefits list -->
+        <div class="why-right">
+          <div class="why-benefits">
+            <div class="why-benefit reveal-on-scroll">
+              <div class="why-benefit-dot" aria-hidden="true"></div>
+              <div>
+                <h3 class="why-benefit-title">Full-Stack Ownership</h3>
+                <p class="why-benefit-desc">Frontend to backend to deployment — I handle the entire pipeline so you don't juggle multiple freelancers.</p>
+              </div>
+            </div>
+            <div class="why-benefit reveal-on-scroll">
+              <div class="why-benefit-dot" aria-hidden="true"></div>
+              <div>
+                <h3 class="why-benefit-title">Clean, Maintainable Code</h3>
+                <p class="why-benefit-desc">Well-structured, documented code that your future team can actually work with. No spaghetti, no shortcuts.</p>
+              </div>
+            </div>
+            <div class="why-benefit reveal-on-scroll">
+              <div class="why-benefit-dot" aria-hidden="true"></div>
+              <div>
+                <h3 class="why-benefit-title">Deadline-Driven Delivery</h3>
+                <p class="why-benefit-desc">15+ projects delivered on time. Clear communication, weekly updates, and zero surprises along the way.</p>
+              </div>
+            </div>
+            <div class="why-benefit reveal-on-scroll">
+              <div class="why-benefit-dot" aria-hidden="true"></div>
+              <div>
+                <h3 class="why-benefit-title">Design-Aware Development</h3>
+                <p class="why-benefit-desc">Pixel-perfect responsive builds with accessibility baked in. Your product looks great on every screen.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zigzag chevron separator -->
+    <div class="zigzag-separator" aria-hidden="true"></div>
+
+    <!-- ═══════════════ CERTIFICATIONS SECTION ═══════════════ -->
+    <section class="showcase-section" id="showcase" aria-label="Certifications">
+      <div class="showcase-container">
+        <div class="showcase-header reveal-on-scroll">
+          <div class="showcase-header-line" aria-hidden="true"></div>
+          <h2 class="showcase-title">Certifications &amp; Courses</h2>
+          <a href="https://www.credly.com/users/vineet-sahoo.2f43007b" target="_blank" rel="noreferrer" class="btn btn--outline-dark">VIEW ALL CREDENTIALS</a>
+        </div>
+
+        <div class="showcase-grid">
+          <!-- Cert 1 -->
+          <article class="showcase-card reveal-on-scroll">
+            <div class="showcase-card-shadow" aria-hidden="true"></div>
+            <div class="showcase-card-inner">
+              <div class="showcase-card-img-wrap">
+                <span class="showcase-card-date">AI</span>
+                <div class="showcase-card-img" style="background: linear-gradient(135deg, #FF6B6B 0%, #ee5a5a 100%); display:flex; align-items:center; justify-content:center;">
+                  <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" opacity="0.25"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+              </div>
+              <div class="showcase-card-body">
+                <h3 class="showcase-card-title">Oracle Cloud Infrastructure Certified AI Foundations Associate</h3>
+                <p class="showcase-card-desc">Comprehensive certification covering AI fundamentals, machine learning concepts, and Oracle Cloud AI services for building intelligent applications.</p>
+                <div class="showcase-card-author">
+                  <span>ORACLE — 2025</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cert 2 -->
+          <article class="showcase-card reveal-on-scroll">
+            <div class="showcase-card-shadow" aria-hidden="true"></div>
+            <div class="showcase-card-inner">
+              <div class="showcase-card-img-wrap">
+                <span class="showcase-card-date">AI</span>
+                <div class="showcase-card-img" style="background: linear-gradient(135deg, #FFD93D 0%, #f0c830 100%); display:flex; align-items:center; justify-content:center;">
+                  <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" opacity="0.25"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+              </div>
+              <div class="showcase-card-body">
+                <h3 class="showcase-card-title">AWS AI Practitioner</h3>
+                <p class="showcase-card-desc">Certification demonstrating knowledge of AI and machine learning concepts, AWS AI services, and best practices for implementing AI solutions on AWS.</p>
+                <div class="showcase-card-author">
+                  <span>AWS — 2026</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cert 3 -->
+          <article class="showcase-card reveal-on-scroll">
+            <div class="showcase-card-shadow" aria-hidden="true"></div>
+            <div class="showcase-card-inner">
+              <div class="showcase-card-img-wrap">
+                <span class="showcase-card-date">CLOUD</span>
+                <div class="showcase-card-img" style="background: linear-gradient(135deg, #C4B5FD 0%, #beaffc 100%); display:flex; align-items:center; justify-content:center;">
+                  <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" opacity="0.25"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                </div>
+              </div>
+              <div class="showcase-card-body">
+                <h3 class="showcase-card-title">AWS Cloud Practitioner</h3>
+                <p class="showcase-card-desc">Foundational certification covering AWS Cloud concepts, services, and terminology, including security, architecture, pricing, and support.</p>
+                <div class="showcase-card-author">
+                  <span>AWS — 2026</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ BADGES & ACHIEVEMENTS ═══════════════ -->
+    <section class="testimonials-section" id="testimonials" aria-label="Badges and Achievements">
+      <div class="testimonials-header">
+        <h2 class="testimonials-title">Badges &amp; Achievements</h2>
+      </div>
+      <div class="testimonials-marquee-wrap">
+        <div class="testimonials-fade testimonials-fade--left" aria-hidden="true"></div>
+        <div class="testimonials-fade testimonials-fade--right" aria-hidden="true"></div>
+        <div class="testimonials-track" id="testimonials-track">
+          <!-- Badge 1 -->
+          <div class="testimonial-card">
+            <div class="testimonial-top">
+              <div class="testimonial-stars">⭐ CERTIFICATION</div>
+              <div class="testimonial-verified">Oracle</div>
+            </div>
+            <p class="testimonial-quote">Cloud Infrastructure Certified AI Foundations Associate</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">OCI</div>
+              <div>
+                <div class="testimonial-name">Oracle Cloud</div>
+                <div class="testimonial-role">Certified &amp; Trained</div>
+              </div>
+            </div>
+          </div>
+          <!-- Badge 2 -->
+          <div class="testimonial-card">
+            <div class="testimonial-top">
+              <div class="testimonial-stars">⭐ CERTIFICATION</div>
+              <div class="testimonial-verified">Oracle</div>
+            </div>
+            <p class="testimonial-quote">Cloud Infrastructure Certified Generative AI Professional</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">OCI</div>
+              <div>
+                <div class="testimonial-name">Oracle Cloud</div>
+                <div class="testimonial-role">Certified &amp; Trained</div>
+              </div>
+            </div>
+          </div>
+          <!-- Badge 3 -->
+          <div class="testimonial-card">
+            <div class="testimonial-top">
+              <div class="testimonial-stars">⭐ CERTIFICATION</div>
+              <div class="testimonial-verified">AWS</div>
+            </div>
+            <p class="testimonial-quote">AWS Cloud Practitioner</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">AWS</div>
+              <div>
+                <div class="testimonial-name">Amazon Web Services</div>
+                <div class="testimonial-role">Certified &amp; Trained</div>
+              </div>
+            </div>
+          </div>
+          <!-- Badge 4 -->
+          <div class="testimonial-card">
+            <div class="testimonial-top">
+              <div class="testimonial-stars">⭐ CERTIFICATION</div>
+              <div class="testimonial-verified">AWS</div>
+            </div>
+            <p class="testimonial-quote">AWS AI Practitioner</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">AWS</div>
+              <div>
+                <div class="testimonial-name">Amazon Web Services</div>
+                <div class="testimonial-role">Certified &amp; Trained</div>
+              </div>
+            </div>
+          </div>
+          <!-- Badge 5 -->
+          <div class="testimonial-card">
+            <div class="testimonial-top">
+              <div class="testimonial-stars">🎓 ACHIEVEMENT</div>
+              <div class="testimonial-verified">SRM</div>
+            </div>
+            <p class="testimonial-quote">Performance-Based Scholarship — CGPA: 9.89</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">SRM</div>
+              <div>
+                <div class="testimonial-name">SRM Institute of Science</div>
+                <div class="testimonial-role">B.Tech CSE (Software Eng.)</div>
+              </div>
+            </div>
+          </div>
+          <!-- Duplicates for infinite scroll -->
+          <div class="testimonial-card" aria-hidden="true">
+            <div class="testimonial-top"><div class="testimonial-stars">⭐ CERTIFICATION</div><div class="testimonial-verified">Oracle</div></div>
+            <p class="testimonial-quote">Cloud Infrastructure Certified AI Foundations Associate</p>
+            <div class="testimonial-author"><div class="testimonial-avatar">OCI</div><div><div class="testimonial-name">Oracle Cloud</div><div class="testimonial-role">Certified &amp; Trained</div></div></div>
+          </div>
+          <div class="testimonial-card" aria-hidden="true">
+            <div class="testimonial-top"><div class="testimonial-stars">⭐ CERTIFICATION</div><div class="testimonial-verified">Oracle</div></div>
+            <p class="testimonial-quote">Cloud Infrastructure Certified Generative AI Professional</p>
+            <div class="testimonial-author"><div class="testimonial-avatar">OCI</div><div><div class="testimonial-name">Oracle Cloud</div><div class="testimonial-role">Certified &amp; Trained</div></div></div>
+          </div>
+          <div class="testimonial-card" aria-hidden="true">
+            <div class="testimonial-top"><div class="testimonial-stars">⭐ CERTIFICATION</div><div class="testimonial-verified">AWS</div></div>
+            <p class="testimonial-quote">AWS Cloud Practitioner</p>
+            <div class="testimonial-author"><div class="testimonial-avatar">AWS</div><div><div class="testimonial-name">Amazon Web Services</div><div class="testimonial-role">Certified &amp; Trained</div></div></div>
+          </div>
+          <div class="testimonial-card" aria-hidden="true">
+            <div class="testimonial-top"><div class="testimonial-stars">⭐ CERTIFICATION</div><div class="testimonial-verified">AWS</div></div>
+            <p class="testimonial-quote">AWS AI Practitioner</p>
+            <div class="testimonial-author"><div class="testimonial-avatar">AWS</div><div><div class="testimonial-name">Amazon Web Services</div><div class="testimonial-role">Certified &amp; Trained</div></div></div>
+          </div>
+          <div class="testimonial-card" aria-hidden="true">
+            <div class="testimonial-top"><div class="testimonial-stars">🎓 ACHIEVEMENT</div><div class="testimonial-verified">SRM</div></div>
+            <p class="testimonial-quote">Performance-Based Scholarship — CGPA: 9.89</p>
+            <div class="testimonial-author"><div class="testimonial-avatar">SRM</div><div><div class="testimonial-name">SRM Institute of Science</div><div class="testimonial-role">B.Tech CSE (Software Eng.)</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ CTA SECTION — "Ready to work together?" ═══════════════ -->
+    <section class="cta-section" id="contact" aria-label="Call to action">
+      <div class="cta-ping" aria-hidden="true"></div>
+      <div class="cta-card reveal-on-scroll">
+        <h2 class="cta-title">Ready to work together?</h2>
+        <p class="cta-subtitle">Let's build something bold. No regrets.</p>
+        <div class="cta-form">
+          <input type="email" class="cta-input" placeholder="Enter your email" aria-label="Email address" id="cta-email" />
+          <button class="cta-btn" type="button" id="cta-submit">GET STARTED</button>
+        </div>
+      </div>
+    </section>
+
+
+
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="footer-logo">Vineet Sahoo</div>
+        <p class="footer-copy">© 2026 Vineet Sahoo.</p>
+      </div>
+      <div class="footer-nav-wrap">
+        <a class="footer-nav-link" href="#home">Home</a>
+        <a class="footer-nav-link" href="#about">About</a>
+        <a class="footer-nav-link" href="#work">Work</a>
+        <a class="footer-nav-link" href="#showcase">Certifications</a>
+        <a class="footer-nav-link" href="#contact">Contact</a>
+        <a class="footer-nav-link" href="#">Privacy Policy</a>
+        <a class="footer-nav-link" href="#">Terms of Service</a>
+      </div>
+      <div class="footer-social">
+        <a class="footer-social-icon" href="https://x.com/VineetSaho63046" target="_blank" rel="noreferrer" aria-label="X / Twitter">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.847h-7.406l-5.8-7.584-6.634 7.584H.478l8.6-9.83L0 1.153h7.594l5.243 6.932 6.064-6.932zm-1.291 19.494h2.039L6.486 3.24H4.298L17.61 20.647z"/></svg>
+        </a>
+        <a class="footer-social-icon" href="https://www.linkedin.com/in/vineet-sahoo-81b022311/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452H16.89v-5.569c0-1.328-.027-3.037-1.85-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.347V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.371 4.267 5.456v6.285zM5.337 7.433a2.063 2.063 0 11.001-4.126 2.063 2.063 0 01-.001 4.126zM7.119 20.452H3.553V9h3.566v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.226.792 24 1.771 24h20.451C23.2 24 24 23.226 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a class="footer-social-icon" href="https://github.com/Vineetsahoo" target="_blank" rel="noreferrer" aria-label="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </a>
+        <a class="footer-social-icon" href="https://www.instagram.com/sahoo_era/" target="_blank" rel="noreferrer" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,15 +1,22 @@
-# Vineet Sahoo — Portfolio
+# Vineet Sahoo: portfolio
 
-Personal portfolio website built with HTML, CSS, and JavaScript in a **neo-brutalist** design style.
+Live at https://vineetsahoo.vercel.app
 
-## Live Preview
+One page that lives through a single day at a lake: dusk at the top, a deploy told as one night, morning, midday, golden hour and night again.
 
-Open `index.html` with a local server (e.g. VS Code Live Server).
+## Run it
 
-## Tech
+```
+npm install
+npm run dev
+```
 
-HTML5 · CSS3 · Vanilla JS
+`npm run build` writes the production site to `dist`. Every push to `main` deploys on Vercel.
 
-## License
+## Built with
+
+Vite, vanilla HTML, CSS and JavaScript, GSAP, Lenis and WebGL. The design notes are in `DESIGN.md`.
+
+Earlier versions are kept in `old-site` and `public/New-One` (served at `/New-One/`).
 
 © 2026 Vineet Sahoo
