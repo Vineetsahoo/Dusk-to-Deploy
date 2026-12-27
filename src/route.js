@@ -5,9 +5,9 @@ const LINES = { app: 'App line', data: 'Data line', deliver: 'Delivery line', wa
 const T = [
   ['React', 'app', 'Interfaces', 'Mora AI, PassVault, CollabTask', 130, 190, siReact],
   ['TypeScript', 'app', 'Types that catch it early', 'PassVault, CollabTask, Relay', 335, 190, siTypescript],
-  ['Node.js', 'app', 'Services', 'Mora AI, PassVault, Relay', 540, 190, siNodedotjs],
-  ['MongoDB', 'data', 'Documents', 'PassVault, Relay', 810, 80, siMongodb],
-  ['Firebase', 'data', 'Auth and real-time data', 'CollabTask', 1030, 80, siFirebase],
+  ['Node.js', 'app', 'Services', 'Mora AI, PassVault, CollabTask, Relay', 540, 190, siNodedotjs],
+  ['MongoDB', 'data', 'Documents', 'Relay', 810, 80, siMongodb],
+  ['Firebase', 'data', 'Auth and real-time data', 'the first CollabTask', 1030, 80, siFirebase],
   ['GitHub Actions', 'deliver', 'Pipelines', 'Mora AI, GhostCred', 180, 400, siGithubactions],
   ['Jenkins', 'deliver', 'Build server', 'Mora AI', 425, 400, siJenkins],
   ['Docker', 'deliver', 'Containers', 'Optelos', 670, 400, siDocker],
