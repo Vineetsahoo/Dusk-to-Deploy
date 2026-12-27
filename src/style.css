@@ -275,3 +275,5 @@ html:not(.still) .folder { position: sticky;  top: var(--seat, 78px); margin-bot
   .back { display: grid; grid-template: minmax(0, 1fr) auto / 44% 1fr; height: calc(100svh - 122px); min-height: 226px; } .copy { padding: 14px 0 0 20px; } .copy h3 { font-size: 34px; margin-bottom: 6px; } .copy p { font-size: 15px; line-height: 1.32; } .copy .out { display: none; } .papers { margin: 8px 14px 0 18px; } .shot.main, .mora .main, .ghost .main, .collab .main { width: min(74%, 74svh); } .pocket { grid-column: 1/-1; padding: 12px 20px 10px; flex-wrap: nowrap; align-items: center; } .tech { font-size: 12px; } .pocket .actions { flex-wrap: nowrap; flex: none; } .pocket .actions a { white-space: nowrap; }
 }
 @media (max-width: 480px) { .vault .actions { flex-direction: column; align-items: flex-start; } }
+/* If the script never arrives, the loading screen still lets go. */
+#loader { animation: ld-letgo .5s 9s forwards; } @keyframes ld-letgo { to { opacity: 0; visibility: hidden; } }
