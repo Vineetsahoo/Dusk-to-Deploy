@@ -80,7 +80,7 @@ function heroIn() {
     .add(lap, 0.7)
 }
 const loader = $('#loader')
-const ready = Promise.race([Promise.all([document.fonts.ready, document.fonts.load('700 20px "Space Grotesk Variable"'), document.fonts.load('italic 20px "Instrument Serif"')]), new Promise((r) => setTimeout(r, 2000))])
+const ready = Promise.race([Promise.all([document.fonts.ready, document.fonts.load('700 20px "Space Grotesk Variable"').catch(() => {}), document.fonts.load('italic 20px "Instrument Serif"').catch(() => {})]), new Promise((r) => setTimeout(r, 2000))])
 if (reduced || location.hash.length > 1 || scrollY > innerHeight * 0.4) { loader.remove(); $('h1').classList.add('shine') }
 else {
   lenis.stop()
@@ -250,3 +250,5 @@ document.fonts.ready.then(() => ScrollTrigger.refresh())
 // Fetch the project pictures as soon as the page itself is done, so a jump never lands on an empty card.
 const warmImages = () => $$('img[loading=lazy]').forEach((i) => { i.loading = 'eager'; i.decode().catch(() => {}) })
 document.readyState === 'complete' ? warmImages() : addEventListener('load', warmImages, { once: true })
+// Opens offline once installed or visited.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}))

@@ -17,3 +17,7 @@
 **Performance.** Noise is a texture, ridgelines are computed per column, hidden pixels are skipped, and the backdrop lowers its own resolution if a machine falls behind.
 
 **Reduced motion.** No loader, pinning or parallax. Every scene is laid out still, with all text visible.
+
+**Business card (`/card`).** Two sides in a hand-drawn style: the cartoon with tools on strings, and the cartoon saying the QR code. Londrina Solid, cream `#F8EED6`, amber, navy, ink outlines. The QR side opens first. `img/card.png` and `img/widget.png` are the pictures people save.
+
+**Installable.** `site.webmanifest` and `card.webmanifest` install separately. `vite.config.js` writes `sw.js` with the list of files both pages need offline.

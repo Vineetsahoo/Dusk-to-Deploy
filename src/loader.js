@@ -123,5 +123,5 @@ export function runLoader(el, { ready, onReveal, onWarm, onLand, logo, target })
     .add(() => gsap.to(fly, { ...to(target), duration: 0.68, ease: 'power3.inOut' }), 'go')
     .add(() => { onLand(); fly.remove() }, 'go+=.7')
   for (const e of ['pointerdown', 'keydown', 'wheel', 'touchmove']) addEventListener(e, skip, { passive: true })
-  Promise.race([document.fonts.load('20px Anton', 'GOING LIVE'), new Promise((z) => setTimeout(z, 400))]).then(() => tl.play())
+  Promise.race([document.fonts.load('20px Anton', 'GOING LIVE').catch(() => {}), new Promise((z) => setTimeout(z, 400))]).then(() => tl.play())
 }
