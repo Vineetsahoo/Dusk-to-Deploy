@@ -1,7 +1,7 @@
 <div align="center">
   <img src="public/favicon.svg" alt="VS logo" width="96" height="96">
-  <h1>Vineet Sahoo: portfolio</h1>
-  <p><strong>One page, one day at a lake.</strong><br>My work as a full-stack developer and DevOps engineer, told from dusk to dusk, with a QR business card you can keep on your phone.</p>
+  <h1>Dusk to Deploy</h1>
+  <p><strong>One page, one day at a lake.</strong><br>The portfolio of Vineet Sahoo, full-stack developer and DevOps engineer, with a QR business card you can keep on your phone.</p>
   <p>
     <img alt="Vite 8" src="https://img.shields.io/badge/Vite-8-0B1220">
     <img alt="Plain JavaScript, no framework" src="https://img.shields.io/badge/JavaScript-no_framework-0B1220">
@@ -98,8 +98,8 @@ flowchart LR
 You need [Node.js](https://nodejs.org) 22.12 or later.
 
 ```sh
-git clone https://github.com/Vineetsahoo/personal-findings.git
-cd personal-findings
+git clone https://github.com/Vineetsahoo/Dusk-to-Deploy.git
+cd Dusk-to-Deploy
 npm install
 npm run dev         # open the address it prints, and add /card for the card
 ```
