@@ -6,10 +6,11 @@ import mark from './mark.json'
 import { caseBack, dial, hands, crystal } from './watch.js'
 import { createWorld } from './world.js'
 import { runLoader } from './loader.js'
-import { initSundial } from './sundial.js'
+import { initMenu } from './menu.js'
 import { initNight } from './night.js'
 import { initRoute } from './route.js'
-import { initBadge } from './badge.js'
+import { initAbout } from './about.js'
+import { initRecord } from './record.js'
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 const $ = (s, r = document) => r.querySelector(s)
@@ -22,6 +23,7 @@ root.classList.toggle('still', reduced)
 const logo = `<svg viewBox="1030 1515 2175 1295" aria-hidden="true"><path d="${mark[0][1]}"/><path class="s" d="${mark[1][1]}"/></svg>`
 $('.mark').innerHTML = logo
 $('.b-mark').innerHTML = logo
+$('.om-logo').innerHTML = logo
 
 const lenis = new Lenis({ anchors: true, lerp: 0.11 })
 lenis.on('scroll', ScrollTrigger.update)
@@ -96,7 +98,7 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   gsap.to('.h-watch', { yPercent: 16, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true } })
   gsap.to('.h-copy', { yPercent: -14, ease: 'none', scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true } })
   // Section titles: each word tips up into place.
-  document.fonts.ready.then(() => $$('.head h2, .about h2, .earned h2, .contact h2, .more h3').forEach((h) => {
+  document.fonts.ready.then(() => $$('.head h2, .record h2, .contact h2, .more h3').forEach((h) => {
     const s = new SplitText(h, { type: 'words', mask: 'words', wordsClass: 'wd' })
     gsap.from(s.words, { yPercent: 110, rotate: 7, duration: 1, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 86%' }, onComplete: () => s.revert() })
   }))
@@ -108,14 +110,6 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
       .fromTo($('.pocket', f), { rotationX: 0 }, { rotationX: -15, duration: 1, ease: 'none' }, 0)
   })
   gsap.from('.mini', { y: 90, rotate: (i) => [-6, 3, 7][i], autoAlpha: 0, stagger: 0.09, duration: 0.9, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.more ul', start: 'top 85%' } })
-  // About: the sentence lights word by word.
-  const say = new SplitText('.say', { type: 'words', aria: 'none' })
-  gsap.fromTo(say.words, { opacity: 0.45 }, { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: '.say', start: 'top 82%', end: 'bottom 48%', scrub: true } })
-  // The medal drops in on its ribbon and settles; the pins turn face up as each row arrives.
-  gsap.from('.hang', { yPercent: -70, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.award', start: 'top 60%' } })
-  gsap.fromTo('.hang', { rotate: 13 }, { rotate: 0, duration: 3.2, ease: 'elastic.out(1,.28)', scrollTrigger: { trigger: '.award', start: 'top 60%' } })
-  $$('.earned li').forEach((li) => gsap.timeline({ scrollTrigger: { trigger: li, start: 'top 90%' } }).from($('.pin', li), { rotationY: -160, scale: 0.6, autoAlpha: 0, duration: 1.1, ease: 'back.out(1.5)', transformPerspective: 600 }).from($('div', li), { x: 30, autoAlpha: 0, duration: 0.7, ease: 'expo.out' }, 0.12))
-  gsap.from('.yaml dl > div', { x: -24, autoAlpha: 0, stagger: 0.08, duration: 0.6, ease: 'expo.out', scrollTrigger: { trigger: '.yaml', start: 'top 85%' } })
 })
 mm.add('(prefers-reduced-motion: no-preference)', () => {
   $$('.folder').forEach((f, i, all) => {
@@ -136,12 +130,13 @@ $$('.tab').forEach((t, i) => t.addEventListener('click', (e) => {
 }))
 
 // ---------- the scenes ----------
-initBadge($('.lanyard'), reduced)
+initAbout($('#about'), { reduced, lenis })
 const world = createWorld($('#world'), reduced), W = world.s
 window.__world = W
 if ($('#loader')) setTimeout(() => { if ($('.ld-boot')) W.on = false }, 120)
 const pro = $('#process'), stackEl = $('#stack'), recEl = $('#record')
 initRoute(stackEl, { reduced })
+const deck = initRecord(recEl, { reduced, lenis })
 const night = initNight(pro, { reduced, world: W, lenis })
 $$('.d-cap').forEach((c) => { c.innerHTML = c.textContent.split(' ').map((w) => `<span>${w}</span>`).join(' ') })
 const caps = $$('.day').map((d) => ({ d, words: $$('.d-cap span', d), clock: $('.d-clock b', d), name: $('.d-clock span', d), cap: $('.d-cap', d), birds: $('.birds', d) }))
@@ -175,6 +170,7 @@ const PART = [[5, 'Night'], [8, 'Sunrise'], [11.5, 'Morning'], [13.5, 'Midday'],
 const within = (b, y) => y > b.t - innerHeight && y < b.t + b.h
 let tick = 0, drift = 0, lastScroll = scrollY
 function frame(time) {
+  if (menu.update(time)) return // the menu covers everything
   const y = scrollY, H = innerHeight
   let i = 0
   while (i < stops.length - 2 && y > stops[i + 1][0]) i++
@@ -184,6 +180,7 @@ function frame(time) {
   W.hour = v[1]; W.dim = v[2]; W.cx = v[3]; W.out = v[4]; W.zoom = v[5]; W.wd = 0
   const prog = (b) => clamp((y - b.t) / Math.max(1, b.h - H))
   if (within(box.pro, y)) night.update(prog(box.pro), time)
+  if (within(box.rec, y)) deck.update(prog(box.rec), time, (y - box.rec.t + H * 0.72) / (H * 0.7), (y - box.rec.t - box.rec.h + H) / (H * 0.8)); else deck.away?.()
   caps.forEach((c, k) => {
     const bx = box.days[k]
     if (!within(bx, y)) return
@@ -200,15 +197,16 @@ function frame(time) {
   // Standing still, the water only needs half the frames.
   const still = Math.abs(y - lastScroll) < 0.5
   lastScroll = y; tick++
-  if (!still || tick % 2) world.draw(time)
+  // Behind the record player the sky hardly changes, so it gives its time to the records.
+  if (within(box.rec, y) ? tick % (still ? 4 : 2) === 0 : !still || tick % 2) world.draw(time)
 }
 measure()
 gsap.ticker.add(frame)
 
 // ---------- navigation ----------
-const dialNav = initSundial({ lenis, reduced })
+const menu = initMenu({ lenis, reduced })
 const ids = ['work', 'process', 'about', 'stack', 'record', 'contact'], bar = $('.bar')
-const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && dialNav.section(ids.indexOf(e.target.id))), { rootMargin: '-48% 0px -50% 0px' })
+const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && menu.section(ids.indexOf(e.target.id))), { rootMargin: '-48% 0px -50% 0px' })
 const tone = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) bar.dataset.tone = e.target.dataset.tone }), { rootMargin: '-40px 0px -94% 0px' })
 $$('main > section').forEach((s) => { io.observe(s); tone.observe(s) })
 let lastY = 0

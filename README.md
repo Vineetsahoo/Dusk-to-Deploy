@@ -25,16 +25,20 @@
 I build web apps, then the pipelines, security checks and monitoring that keep them running. That work is hard to see in a list of skills, so the page shows it:
 
 - Scrolling moves the clock. The sky, water and light change from dusk to night, sunrise, midday and back.
-- How I work is told as one night with a deploy in it, from the first message to sunrise.
+- How I work is told as one night with a deploy in it. A sheet of paper is folded into a plane, and pressing **Ship** sends it off.
 - The tools are stops on a transit map, so you can see where each one sits between writing code and running it.
 
 ## Screenshots
 
 | Process | Projects |
 |---|---|
-| ![22:30 in the deploy story: windows light up across the lake as tests pass](docs/images/process.webp) | ![A project folder open on Mora AI, with its picture and links](docs/images/projects.webp) |
-| **Toolkit** | **Business card** |
-| ![Fourteen tools drawn as stops on a transit map](docs/images/toolkit.webp) | ![Both sides of the card: a cartoon of Vineet, and a QR code in a speech bubble](docs/images/card.webp) |
+| ![22:30 in the deploy story: a sheet of notes half folded into a paper plane, above two rows of runway lights](docs/images/process.webp) | ![A project folder open on Mora AI, with its picture and links](docs/images/projects.webp) |
+| **About** | **Record** |
+| ![A polaroid of Vineet with hand-drawn doodles, beside a short introduction](docs/images/about.webp) | ![A record player with six album sleeves around it, one for each award, certification and training](docs/images/record.webp) |
+| **Toolkit** | **Menu** |
+| ![Fourteen tools drawn as stops on a transit map](docs/images/toolkit.webp) | ![The full-screen menu: large stacked section names, with About lit in amber and its picture in brackets](docs/images/menu.webp) |
+
+![Both sides of the card: a cartoon of Vineet, and a QR code in a speech bubble](docs/images/card.webp)
 
 <p align="center">
   <img src="docs/images/phone-home.webp" alt="The top of the page on a phone" width="30%">
@@ -47,9 +51,11 @@ I build web apps, then the pipelines, security checks and monitoring that keep t
 | Part | What you get |
 |---|---|
 | **Projects** | Folders that stack as you scroll, each with pictures, the live site and the code |
-| **Process** | A sideways walk through one night and one deploy |
+| **Process** | One night and one deploy, told with a sheet of paper that folds into a plane as you scroll. **Ship** and **Roll back** both work |
+| **About** | A polaroid you can turn over, with doodles that draw themselves |
 | **Toolkit** | Fourteen tools on four lines. Point at one to see what I use it for and where |
-| **Record** | A medal for the award, and pins for certifications and training |
+| **Record** | A record player with an album for the award and each certification and training. Pick a sleeve to play it, with sound if you want it |
+| **Menu** | The round button is a small sunset. Its outer ring fills as you read down the page. Open it to scroll, tap or use the arrow keys through the sections |
 | **Business card** | A two-sided card at `/card`. Tap to flip it, share it, or save it as a picture |
 | **Installable** | The portfolio and the card each get their own icon, and both open offline |
 | **For everyone** | With reduced motion switched on, every scene is laid out still with all its text |
@@ -79,7 +85,7 @@ For a QR code on the home screen itself, tap **Save widget** on the card page an
 | Pages | HTML, CSS and JavaScript, built by Vite |
 | Motion | GSAP, Lenis |
 | Lake | One WebGL shader behind the whole page |
-| Type | Space Grotesk, Instrument Serif, JetBrains Mono, Anton, Londrina Solid |
+| Type | Space Grotesk, Instrument Serif, JetBrains Mono, Covered By Your Grace, Anton, Londrina Solid |
 | Offline | A hand-written service worker |
 | Hosting | Vercel |
 
@@ -123,11 +129,14 @@ If you use another address, change it in `index.html` and `card.html`. The QR co
 
 | File or folder | What's in it |
 |---|---|
-| `index.html`, `src/main.js`, `src/style.css` | The portfolio |
+| `index.html`, `src/main.js`, `src/style.css`, `src/scenes.css` | The portfolio |
 | `src/world.js` | The lake and its light |
 | `src/loader.js` | The opening scene |
-| `src/night.js`, `src/route.js` | The deploy story and the toolkit map |
-| `src/watch.js`, `src/badge.js`, `src/sundial.js` | The chronograph, the badge and the round navigation |
+| `src/night.js`, `src/paper.js` | The deploy story and its folding paper |
+| `src/about.js`, `src/route.js` | The About scene and the toolkit map |
+| `src/record.js`, `src/covers.js` | The record player and its album covers |
+| `src/menu.js`, `src/menu.css` | The round button and the full-screen menu |
+| `src/watch.js` | The chronograph |
 | `card.html`, `src/card.js`, `src/card.css` | The business card |
 | `src/sw.js`, `vite.config.js` | Offline use, and the build that fills in its file list |
 | `public` | Pictures, icons and the two install files |

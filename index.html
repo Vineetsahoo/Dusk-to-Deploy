@@ -31,17 +31,31 @@
   <a class="btn small" href="#contact" data-magnet>Get in touch</a>
 </header>
 
-<button id="orb" type="button" aria-expanded="false" aria-controls="om" aria-label="Open navigation"><span class="o-ring" aria-hidden="true"></span><span class="o-face" aria-hidden="true"><span class="o-shade"></span><svg viewBox="0 0 100 100"><g class="o-sun"><path d="M34 60H66M39 60a11 11 0 0 1 22 0M50 41V36M37 46.500L33.500 43M63 46.500L66.500 43"/></g><path class="o-x" d="M39 39L61 61M61 39L39 61"/></svg></span></button>
-<div id="om" role="dialog" aria-modal="true" aria-label="Navigation">
-  <ul class="om-row">
-    <li class="om-p"><a class="om-a" href="#work"><span class="om-n">19:00</span><span class="om-gn" aria-hidden="true">01</span><svg class="om-g" viewBox="0 0 120 120" aria-hidden="true"><rect x="18" y="42" width="66" height="46" rx="8"/><rect class="g1" x="26" y="30" width="66" height="46" rx="8"/><rect class="g2" x="34" y="18" width="66" height="46" rx="8"/></svg><span class="om-bt"><span class="om-t">Work</span><span class="om-s">Four files, stacked</span></span></a></li>
-    <li class="om-p"><a class="om-a" href="#process"><span class="om-n">21:04</span><span class="om-gn" aria-hidden="true">02</span><svg class="om-g" viewBox="0 0 120 120" aria-hidden="true"><path class="flow" d="M16 74L44 48L76 78L106 52"/><circle cx="16" cy="74" r="6"/><circle cx="44" cy="48" r="6"/><circle cx="76" cy="78" r="6"/><circle cx="106" cy="52" r="6"/></svg><span class="om-bt"><span class="om-t">Process</span><span class="om-s">How a change goes out</span></span></a></li>
-    <li class="om-p"><a class="om-a" href="#about"><span class="om-n">06:12</span><span class="om-gn" aria-hidden="true">03</span><svg class="om-g" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="16"/><circle cx="60" cy="60" r="32"/><g class="orbit"><circle cx="60" cy="60" r="48" opacity=".6"/><circle class="dot" cx="60" cy="12" r="6"/></g></svg><span class="om-bt"><span class="om-t">About</span><span class="om-s">Who is on the other end</span></span></a></li>
-    <li class="om-p"><a class="om-a" href="#stack"><span class="om-n">12:00</span><span class="om-gn" aria-hidden="true">04</span><svg class="om-g" viewBox="0 0 120 120" aria-hidden="true"><rect class="sq" style="--d:0.0s" x="18" y="18" width="24" height="24" rx="5"/><rect class="sq" style="--d:0.1s" x="48" y="18" width="24" height="24" rx="5"/><rect class="sq" style="--d:0.2s" x="78" y="18" width="24" height="24" rx="5"/><rect class="sq" style="--d:0.1s" x="18" y="48" width="24" height="24" rx="5"/><rect class="sq" style="--d:0.2s" x="48" y="48" width="24" height="24" rx="5"/><rect class="sq" style="--d:0.3s" x="78" y="48" width="24" height="24" rx="5"/><rect class="sq" style="--d:0.2s" x="18" y="78" width="24" height="24" rx="5"/><rect class="sq" style="--d:0.3s" x="48" y="78" width="24" height="24" rx="5"/><rect class="sq" style="--d:0.4s" x="78" y="78" width="24" height="24" rx="5"/></svg><span class="om-bt"><span class="om-t">Stack</span><span class="om-s">Fourteen stops, one route</span></span></a></li>
-    <li class="om-p"><a class="om-a" href="#record"><span class="om-n">18:30</span><span class="om-gn" aria-hidden="true">05</span><svg class="om-g" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 12V108M60 32H102M60 60H20M60 88H102"/><circle class="rd" style="--d:0s" cx="60" cy="32" r="7"/><circle class="rd" style="--d:.15s" cx="60" cy="60" r="7"/><circle class="rd" style="--d:.3s" cx="60" cy="88" r="7"/></svg><span class="om-bt"><span class="om-t">Record</span><span class="om-s">Awards, certs, training</span></span></a></li>
-    <li class="om-p"><a class="om-a" href="#contact"><span class="om-n">21:00</span><span class="om-gn" aria-hidden="true">06</span><svg class="om-g" viewBox="0 0 120 120" aria-hidden="true"><rect x="12" y="28" width="96" height="66" rx="9"/><path class="flap" d="M14 34L60 70L106 34"/></svg><span class="om-bt"><span class="om-t">Contact</span><span class="om-s">Say hello</span></span></a></li>
+<button id="orb" type="button" aria-expanded="false" aria-controls="om" aria-label="Open menu"><svg viewBox="-100 -100 200 200" aria-hidden="true"></svg><b aria-hidden="true">menu</b></button>
+<div id="om" role="dialog" aria-modal="true" aria-label="Menu">
+  <canvas class="om-arcs" aria-hidden="true"></canvas>
+  <div class="om-top"><a class="om-logo" href="#top" aria-label="Vineet Sahoo, back to top"></a><button class="om-close" type="button">Close</button></div>
+  <ul class="om-list">
+    <li style="--r:0"><a class="om-a" href="#work" draggable="false" aria-label="Work. Four files"><span aria-hidden="true">Work</span></a><span class="om-lab l" aria-hidden="true">Four files</span></li>
+    <li style="--r:1"><a class="om-a" href="#process" draggable="false" aria-label="Process. How I ship"><span aria-hidden="true">Process</span></a><span class="om-lab r" aria-hidden="true">How I ship</span></li>
+    <li style="--r:2"><a class="om-a" href="#about" draggable="false" aria-label="About. Who I am"><span aria-hidden="true">About</span></a><span class="om-lab l" aria-hidden="true">Who I am</span></li>
+    <li class="om-peek" aria-hidden="true">
+      <span class="om-star a"><svg viewBox="-50 -50 100 100"><path d="M0-46V46M-40-23L40 23M-40 23L40-23"/></svg></span><span class="om-p a">(</span>
+      <span class="om-eye"><span class="om-reel">
+        <span class="sc sc-work"><img data-src="/img/mora-city.webp" alt=""><img data-src="/img/passvault.webp" alt=""><img data-src="/img/ghostcred-home.webp" alt=""><img data-src="/img/collabtask.webp" alt=""></span>
+        <span class="sc sc-plane"><svg viewBox="0 0 400 300"><path d="M384 52L20 128L132 172Z" fill="#fff"/><path d="M384 52L132 172L150 262Z" fill="#C8651F"/><path d="M384 52L150 262L196 197Z" fill="#8a3f1f"/><path d="M384 52L182 190L300 238Z" fill="#F2A93B"/></svg></span>
+        <span class="sc sc-about"><img data-src="/img/me-cut.webp" alt=""></span>
+        <span class="sc sc-stack"></span>
+        <span class="sc sc-record"></span>
+        <span class="sc sc-mail"><svg viewBox="0 0 320 240"><path d="M10 92L160 8L310 92V226H10Z" fill="#9C4B26"/><rect x="44" y="22" width="232" height="160" rx="6" fill="#EDEBE4"/><text x="160" y="88" text-anchor="middle">hello!</text><path d="M10 92L160 176L310 92V222Q310 232 300 232H20Q10 232 10 222Z" fill="#F2A93B"/></svg></span>
+      </span></span>
+      <span class="om-p z">)</span><span class="om-said r">You are here</span>
+    </li>
+    <li style="--r:4"><a class="om-a" href="#stack" draggable="false" aria-label="Stack. The toolkit"><span aria-hidden="true">Stack</span></a><span class="om-lab r" aria-hidden="true">The toolkit</span></li>
+    <li style="--r:5"><a class="om-a" href="#record" draggable="false" aria-label="Record. Awards"><span aria-hidden="true">Record</span></a><span class="om-lab l" aria-hidden="true">Awards</span></li>
+    <li style="--r:6"><a class="om-a" href="#contact" draggable="false" aria-label="Contact. Say hello"><span aria-hidden="true">Contact</span></a><span class="om-lab r" aria-hidden="true">Say hello</span></li>
   </ul>
-  <p class="om-foot"><a href="mailto:vineetsahoo3@gmail.com">vineetsahoo3@gmail.com</a><span><a href="https://github.com/Vineetsahoo" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/vineet-sahoo-81b022311/" target="_blank" rel="noopener">LinkedIn</a></span></p>
+  <div class="om-foot"><a href="mailto:vineetsahoo3@gmail.com">Email</a><span><a href="https://github.com/Vineetsahoo" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/vineet-sahoo-81b022311/" target="_blank" rel="noopener">LinkedIn</a></span></div>
 </div>
 
 <main id="main">
@@ -90,7 +104,7 @@ step 8  deploy    skipped</pre><p class="cause"><b>Root cause</b>Why the build f
       <a class="tab" href="#file-ghost" aria-label="Go to file 03, GhostCred"><span class="t-n">03 · </span>GhostCred</a>
       <div class="back">
         <div class="copy"><h3>GhostCred</h3><p>A CLI secret scanner for AI dev toolchains: MCP configs, IDE settings and shell history. It maps a leak’s blast radius and blocks pull requests.</p><p class="out">144 tests. The leak stops before it merges.</p></div>
-        <div class="papers"><figure class="paper shot second"><img src="/img/ghostcred-app.webp" width="1000" height="400" loading="lazy" alt="GhostCred app listing found keys with their status and location."></figure><figure class="paper shot main"><img src="/img/ghostcred.webp" width="1440" height="900" loading="lazy" alt="GhostCred site showing editor config files with leaked keys redacted."></figure></div>
+        <div class="papers"><figure class="paper shot second"><img src="/img/ghostcred-tools.webp" width="1440" height="900" loading="lazy" alt="GhostCred site: Every AI tool wants a key, above a row of chrome key pictures."></figure><figure class="paper shot main"><img src="/img/ghostcred-home.webp" width="1440" height="900" loading="lazy" alt="GhostCred site: Your keys got out, with a chrome key seen through a keyhole."></figure></div>
         <div class="pocket"><div class="actions"><a class="btn" href="https://ghostcred-site.vercel.app" target="_blank" rel="noopener">Open GhostCred</a><a class="link" href="https://github.com/Vineetsahoo/GhostCred" target="_blank" rel="noopener">Read the code</a></div><p class="tech">Python, CLI, GitHub Actions</p></div>
       </div>
     </li>
@@ -115,54 +129,69 @@ step 8  deploy    skipped</pre><p class="cause"><b>Root cause</b>Why the build f
 
 <section class="night" id="process" data-tone="dark" aria-labelledby="pro-h">
   <div class="n-stage">
-    <canvas class="n-pulse" aria-hidden="true"></canvas>
-    <div class="n-track">
-      <div class="n-scene n-open">
-        <h2 id="pro-h">How a change goes <em>out</em>.</h2>
-        <p>On paper it is four steps. At 11:40 at night it feels different. Here is one change, told as one night. The line on the water is my pulse.</p>
-      </div>
-      <article class="n-scene s1">
-        <div class="n-copy"><p class="time" data-d=".12">21<b>:</b>04</p><h3>A message lands.</h3><p class="q">“Before I touch any code, I ask what could go wrong.”</p><p class="n-note">Define the problem, the failure modes and what done means.</p></div>
-        <div class="n-art">
-          <div class="note" data-d=".16"><p>Before any code</p><ul><li>What can break?</li><li>What does done look like?</li><li>Who is waiting on this?</li><li>What if it goes wrong?</li></ul></div>
-          <div class="toast" data-d=".42" aria-hidden="true"><i></i><span><b>Build keeps failing</b>just now</span></div>
-          <div class="pencil" data-d=".7" aria-hidden="true"></div>
-        </div>
-      </article>
-      <article class="n-scene s2">
-        <div class="n-copy"><p class="time" data-d=".12">22<b>:</b>30</p><h3>Small steps, lights on.</h3><p class="q">“One small change. Every test I trust turns green, one window at a time.”</p><p class="n-note"><span id="count">144</span> of 144 tests lit. That is GhostCred’s suite.</p></div>
-        <div class="city" aria-hidden="true"><div class="tower" data-d=".1" style="--c:6;--h:.72"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tower" data-d=".2" style="--c:6;--h:1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tower" data-d=".34" style="--c:5;--h:.56"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      </article>
-      <article class="n-scene s3">
-        <div class="n-copy"><p class="time" data-d=".12">23<b>:</b>40</p><h3>The push.</h3><p class="q">“This is where my pulse climbs. So I never press it without a way back.”</p><p class="n-note">CI/CD, containers and cloud. Roll out, roll back if it fails.</p></div>
-        <div class="n-art ship"><svg data-d=".12" viewBox="-300 -300 600 600" aria-hidden="true"><circle r="118"/><circle r="168"/><circle r="222"/><circle r="284"/></svg><button id="ship" type="button" data-d=".3">Ship</button><button id="rollback" type="button" data-d=".55">Roll back</button></div>
-      </article>
-      <article class="n-scene s4">
-        <div class="n-copy"><p class="time gold" data-d=".12">06<b>:</b>12</p><h3>Then, quiet.</h3><p class="q">“Morning. The graphs are flat. Nothing is on fire.”</p><p class="n-note">Prometheus and Grafana on the dashboard, then fix what breaks.</p></div>
-        <div class="n-art"><div class="frame" aria-hidden="true"></div><div class="quiet" data-d=".34" aria-hidden="true"><p>All quiet</p><svg viewBox="0 0 220 60"><path d="M0 12H220M0 34H220"/><path class="l" d="M0 34H78L94 30L108 39L122 34H220"/></svg></div></div>
-      </article>
+    <canvas class="n-lights" aria-hidden="true"></canvas>
+    <canvas class="n-paper" aria-hidden="true"></canvas>
+    <div class="n-open">
+      <h2 id="pro-h">How a change goes <em>out</em>.</h2>
+      <p>On paper it is four steps. At 11:40 at night it feels different. Here is one sheet of paper, and one night.</p>
     </div>
-    <p class="n-end">Most of the job is <em>the quiet part.</em></p>
+    <p class="n-clock" aria-hidden="true"></p>
+    <article class="n-step">
+      <p class="time">21:04</p>
+      <h3>A message lands.</h3>
+      <p class="q">“Before I touch any code, I ask what could go wrong.”</p>
+      <p class="n-note">Define the problem, the failure modes and what done means.</p>
+    </article>
+    <article class="n-step">
+      <p class="time">22:30</p>
+      <h3>Small steps, lights on.</h3>
+      <p class="q">“One small fold at a time. Every test I trust lights the runway.”</p>
+      <p class="n-note"><span id="count">144</span> of 144 tests lit. That is GhostCred’s suite.</p>
+    </article>
+    <article class="n-step">
+      <p class="time">23:40</p>
+      <h3>The push.</h3>
+      <p class="q">“This is where my pulse climbs. So I never press it without a way back.”</p>
+      <p class="n-note">CI/CD, containers and cloud. Roll out, roll back if it fails.</p>
+      <p class="n-go"><button id="ship" type="button">Ship</button><button id="rollback" type="button">Roll back</button></p>
+    </article>
+    <article class="n-step">
+      <p class="time">06:12</p>
+      <h3>Then, quiet.</h3>
+      <p class="q">“Morning. The graphs are flat. Nothing is on fire.”</p>
+      <p class="n-note">Prometheus and Grafana on the dashboard, then fix what breaks.</p>
+    </article>
+    <p class="n-end">Most of the job is<br><em>the quiet part.</em></p>
   </div>
 </section>
 
 <section class="about" id="about" data-tone="dark" aria-labelledby="about-h">
-  <div class="lanyard">
-    <svg class="band" aria-hidden="true"><path/><path/><path/></svg>
-    <div class="badge">
-      <div class="face front"><span class="slit"></span><img src="/img/vineet.webp" width="520" height="520" loading="lazy" draggable="false" alt="Vineet Sahoo taking a photo in a mirror, wearing glasses and a black band-collar shirt."><strong>Vineet Sahoo</strong><span class="role">Full-stack and DevOps</span><span class="b-foot"><span>Chennai</span><span>All access</span></span></div>
-      <div class="face rear"><span class="slit"></span><p>If it breaks, it should tell me <em>first</em>.</p><span class="b-mark"></span></div>
+  <div class="ab-l">
+    <div class="snap">
+      <svg class="orbit" viewBox="-130 -130 260 260" aria-hidden="true"><defs><path id="orb-p" d="M0-98A98 98 0 1 1-.1-98"/></defs><g><text><textPath href="#orb-p" textLength="606">DEVELOPER ✹ DEVOPS ENGINEER ✹ ON CALL ✹ </textPath></text></g></svg>
+      <h2 id="about-h">The person on call</h2>
+      <div class="pola">
+        <button class="p-flip" type="button" aria-pressed="false" aria-label="Turn the photo over">
+          <span class="p-f"><img src="/img/vineet.webp" width="520" height="520" loading="lazy" draggable="false" alt="Vineet Sahoo taking a photo in a mirror, wearing glasses and a black band-collar shirt."><span class="hand h1">Vineet Sahoo</span><span class="hand h2">Chennai, India</span></span>
+          <span class="p-b"><span class="hand">If it breaks, it should tell me <u>first</u>.</span><span class="b-mark"></span></span>
+        </button>
+      </div>
+      <svg class="burst" viewBox="-100 -100 200 200" aria-hidden="true"><path d=""/></svg>
+      <svg class="ink" viewBox="0 0 600 720" aria-hidden="true">
+        <path d="M-8 118L28 140L-6 164"/><path d="M80 112L50 136L82 156"/><path d="M6 194Q44 228 82 186"/>
+        <path d="M206 84Q320 70 452 78"/><path d="M230 100Q330 88 428 95"/>
+        <path d="M52 428C30 400 66 372 88 396C112 424 84 462 56 452C26 440 38 392 74 390"/><path d="M60 404L64 446M76 398L82 444"/>
+        <path d="M404 640C450 642 490 706 546 702C618 696 640 612 594 576C562 552 534 594 562 618C592 642 640 616 652 566C660 530 656 506 648 482"/><path d="M626 504L647 476L672 500"/>
+      </svg>
+      <img class="toon" src="/img/me-cut.webp" alt="" width="400" height="400" loading="lazy" draggable="false">
     </div>
-    <button class="b-flip" type="button" aria-pressed="false">Flip the badge</button>
   </div>
-  <div class="a-copy">
-    <h2 id="about-h">The person <em>on call</em>.</h2>
-    <p class="say">I’m a full-stack developer and DevOps engineer in Chennai. I build web apps, then the pipelines, security checks and monitoring that keep them running, and tell me when they stop.</p>
-    <div class="yaml"><p class="y-top"><span>profile.yaml</span><span class="ok">valid</span></p><dl>
-      <div><dt>studying</dt><dd>B.Tech CSE, Software Engineering, SRM Institute of Science and Technology, since 2023</dd></div>
-      <div><dt>focus</dt><dd>ci/cd, security, monitoring</dd></div>
-      <div><dt>certs</dt><dd>AWS Cloud Practitioner, AWS AI Practitioner</dd></div>
-      <div><dt>open_to</dt><dd>internships, projects</dd></div></dl></div>
+  <div class="ab-r">
+    <p class="hi"><span><i>H</i><i>i</i><i>!</i><i>!</i></span></p>
+    <p>My name is Vineet Sahoo. I’m a full-stack developer and DevOps engineer based in Chennai.</p>
+    <p><b>I build</b> web apps, then the pipelines, security checks and monitoring that keep them running, and tell me when they stop.</p>
+    <p><b>I study</b> Software Engineering, a B.Tech in CSE, at SRM Institute of Science and Technology, since 2023.</p>
+    <p><b>I’m open to</b> internships and projects.<span class="caret" aria-hidden="true"></span></p>
   </div>
 </section>
 
@@ -176,19 +205,28 @@ step 8  deploy    skipped</pre><p class="cause"><b>Root cause</b>Why the build f
 <div class="day" id="golden"><div class="d-stage"><p class="d-cap">By golden hour it’s shipped, and still holding.</p><p class="d-clock" aria-hidden="true"><b>07:00</b><span>Morning</span></p></div></div>
 
 <section class="record" id="record" data-tone="dark" aria-labelledby="rec-h">
-  <div class="award">
-    <div class="hang"><i class="ribbon" aria-hidden="true"></i><svg class="medal" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9B5"/><stop offset=".35" stop-color="#F2A93B"/><stop offset=".6" stop-color="#B8721A"/><stop offset="1" stop-color="#FFD27A"/></linearGradient><radialGradient id="face" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#FFDF9C"/><stop offset=".5" stop-color="#F2A93B"/><stop offset="1" stop-color="#B96F18"/></radialGradient><path id="arc" d="M200 200m-139 0a139 139 0 1 1 278 0a139 139 0 1 1 -278 0"/><clipPath id="mc"><circle cx="200" cy="200" r="190"/></clipPath></defs><circle cx="200" cy="200" r="192" fill="url(#gold)"/><g stroke="#8a5212" stroke-width="2.500"><path d="M200 22V30" transform="rotate(0 200 200)"/><path d="M200 22V30" transform="rotate(5 200 200)"/><path d="M200 22V30" transform="rotate(10 200 200)"/><path d="M200 22V30" transform="rotate(15 200 200)"/><path d="M200 22V30" transform="rotate(20 200 200)"/><path d="M200 22V30" transform="rotate(25 200 200)"/><path d="M200 22V30" transform="rotate(30 200 200)"/><path d="M200 22V30" transform="rotate(35 200 200)"/><path d="M200 22V30" transform="rotate(40 200 200)"/><path d="M200 22V30" transform="rotate(45 200 200)"/><path d="M200 22V30" transform="rotate(50 200 200)"/><path d="M200 22V30" transform="rotate(55 200 200)"/><path d="M200 22V30" transform="rotate(60 200 200)"/><path d="M200 22V30" transform="rotate(65 200 200)"/><path d="M200 22V30" transform="rotate(70 200 200)"/><path d="M200 22V30" transform="rotate(75 200 200)"/><path d="M200 22V30" transform="rotate(80 200 200)"/><path d="M200 22V30" transform="rotate(85 200 200)"/><path d="M200 22V30" transform="rotate(90 200 200)"/><path d="M200 22V30" transform="rotate(95 200 200)"/><path d="M200 22V30" transform="rotate(100 200 200)"/><path d="M200 22V30" transform="rotate(105 200 200)"/><path d="M200 22V30" transform="rotate(110 200 200)"/><path d="M200 22V30" transform="rotate(115 200 200)"/><path d="M200 22V30" transform="rotate(120 200 200)"/><path d="M200 22V30" transform="rotate(125 200 200)"/><path d="M200 22V30" transform="rotate(130 200 200)"/><path d="M200 22V30" transform="rotate(135 200 200)"/><path d="M200 22V30" transform="rotate(140 200 200)"/><path d="M200 22V30" transform="rotate(145 200 200)"/><path d="M200 22V30" transform="rotate(150 200 200)"/><path d="M200 22V30" transform="rotate(155 200 200)"/><path d="M200 22V30" transform="rotate(160 200 200)"/><path d="M200 22V30" transform="rotate(165 200 200)"/><path d="M200 22V30" transform="rotate(170 200 200)"/><path d="M200 22V30" transform="rotate(175 200 200)"/><path d="M200 22V30" transform="rotate(180 200 200)"/><path d="M200 22V30" transform="rotate(185 200 200)"/><path d="M200 22V30" transform="rotate(190 200 200)"/><path d="M200 22V30" transform="rotate(195 200 200)"/><path d="M200 22V30" transform="rotate(200 200 200)"/><path d="M200 22V30" transform="rotate(205 200 200)"/><path d="M200 22V30" transform="rotate(210 200 200)"/><path d="M200 22V30" transform="rotate(215 200 200)"/><path d="M200 22V30" transform="rotate(220 200 200)"/><path d="M200 22V30" transform="rotate(225 200 200)"/><path d="M200 22V30" transform="rotate(230 200 200)"/><path d="M200 22V30" transform="rotate(235 200 200)"/><path d="M200 22V30" transform="rotate(240 200 200)"/><path d="M200 22V30" transform="rotate(245 200 200)"/><path d="M200 22V30" transform="rotate(250 200 200)"/><path d="M200 22V30" transform="rotate(255 200 200)"/><path d="M200 22V30" transform="rotate(260 200 200)"/><path d="M200 22V30" transform="rotate(265 200 200)"/><path d="M200 22V30" transform="rotate(270 200 200)"/><path d="M200 22V30" transform="rotate(275 200 200)"/><path d="M200 22V30" transform="rotate(280 200 200)"/><path d="M200 22V30" transform="rotate(285 200 200)"/><path d="M200 22V30" transform="rotate(290 200 200)"/><path d="M200 22V30" transform="rotate(295 200 200)"/><path d="M200 22V30" transform="rotate(300 200 200)"/><path d="M200 22V30" transform="rotate(305 200 200)"/><path d="M200 22V30" transform="rotate(310 200 200)"/><path d="M200 22V30" transform="rotate(315 200 200)"/><path d="M200 22V30" transform="rotate(320 200 200)"/><path d="M200 22V30" transform="rotate(325 200 200)"/><path d="M200 22V30" transform="rotate(330 200 200)"/><path d="M200 22V30" transform="rotate(335 200 200)"/><path d="M200 22V30" transform="rotate(340 200 200)"/><path d="M200 22V30" transform="rotate(345 200 200)"/><path d="M200 22V30" transform="rotate(350 200 200)"/><path d="M200 22V30" transform="rotate(355 200 200)"/></g><circle cx="200" cy="200" r="166" fill="#0f1c38"/><circle cx="200" cy="200" r="122" fill="url(#face)" stroke="#FFE3A3" stroke-width="3"/><text class="m-arc"><textPath href="#arc" textLength="858">BEST DEVOPS PROJECT ★ 2026 ★ DEPARTMENT OF NWC ★ </textPath></text><g fill="#8f5511"><ellipse cx="157" cy="281" rx="6.500" ry="17" transform="rotate(-34 157 281)"/><ellipse cx="132" cy="262" rx="6.500" ry="17" transform="rotate(-14 132 262)"/><ellipse cx="115" cy="234" rx="6.500" ry="17" transform="rotate(6 115 234)"/><ellipse cx="108" cy="203" rx="6.500" ry="17" transform="rotate(26 108 203)"/><ellipse cx="113" cy="172" rx="6.500" ry="17" transform="rotate(46 113 172)"/><ellipse cx="128" cy="143" rx="6.500" ry="17" transform="rotate(66 128 143)"/><ellipse cx="151" cy="122" rx="6.500" ry="17" transform="rotate(86 151 122)"/><ellipse cx="243" cy="281" rx="6.500" ry="17" transform="rotate(34 243 281)"/><ellipse cx="268" cy="262" rx="6.500" ry="17" transform="rotate(14 268 262)"/><ellipse cx="285" cy="234" rx="6.500" ry="17" transform="rotate(-6 285 234)"/><ellipse cx="292" cy="203" rx="6.500" ry="17" transform="rotate(-26 292 203)"/><ellipse cx="287" cy="172" rx="6.500" ry="17" transform="rotate(-46 287 172)"/><ellipse cx="272" cy="143" rx="6.500" ry="17" transform="rotate(-66 272 143)"/><ellipse cx="249" cy="122" rx="6.500" ry="17" transform="rotate(-86 249 122)"/></g><g transform="translate(200 196) rotate(-8)"><path fill="#0f1c38" d="M-56 6L58 -40L22 44L-2 20Z"/><path fill="#33507f" d="M58 -40L-2 20L-6 46L10 32Z"/></g><g clip-path="url(#mc)"><path class="sheen" d="M-240 440L-40 -40H60L-140 440Z"/></g></svg></div>
-    <div class="aw-t"><time datetime="2026">2026</time><h3>Best DevOps Project 2026</h3><p>Department of NWC, for Mora AI</p></div>
-  </div>
-  <div class="earned">
+  <div class="rp-stage">
     <h2 id="rec-h">The <em>record</em>.</h2>
-    <ol>
-      <li><svg class="pin" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="pc1"><path d="M60 7L106 33.500V86.500L60 113L14 86.500V33.500Z"/></clipPath></defs><g fill="#14284f" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round"><path d="M60 7L106 33.500V86.500L60 113L14 86.500V33.500Z"/></g><path fill="#FFD27A" d="M60 27C63 48 70 55 91 58C70 61 63 68 60 89C57 68 50 61 29 58C50 55 57 48 60 27Z"/><path fill="#9CC6F5" d="M85 28C86 35 88 37 95 38C88 39 86 41 85 48C84 41 82 39 75 38C82 37 84 35 85 28ZM37 76C38 81 39 82 44 83C39 84 38 85 37 90C36 85 35 84 30 83C35 82 36 81 37 76Z"/><g clip-path="url(#pc1)"><path class="sheen" d="M-60 130L0 -10H26L-34 130Z"/></g></svg><div><time datetime="2026-03">March 2026</time><h3>AWS AI Practitioner</h3><p>Amazon Web Services certification</p></div></li>
-      <li><svg class="pin" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="pc2"><path d="M60 7L106 33.500V86.500L60 113L14 86.500V33.500Z"/></clipPath></defs><g fill="#3f7fd0" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round"><path d="M60 7L106 33.500V86.500L60 113L14 86.500V33.500Z"/></g><path fill="#EDEBE4" d="M41 80A16 16 0 0 1 39 48A23 23 0 0 1 82 46A17.500 17.500 0 0 1 82 80Z"/><path fill="none" stroke="#14284f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M60 71V52M52 59L60 51L68 59"/><g clip-path="url(#pc2)"><path class="sheen" d="M-60 130L0 -10H26L-34 130Z"/></g></svg><div><time datetime="2026-03">March 2026</time><h3>AWS Cloud Practitioner</h3><p>Amazon Web Services certification</p></div></li>
-      <li><svg class="pin" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="pc3"><rect x="11" y="17" width="98" height="86" rx="16"/></clipPath></defs><g fill="#0B1220" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round"><rect x="11" y="17" width="98" height="86" rx="16"/></g><path fill="#22335c" d="M14 33A13 13 0 0 1 27 20H93A13 13 0 0 1 106 33V37H14Z"/><g fill="#F2A93B"><circle cx="28" cy="29" r="3.500"/><circle cx="39" cy="29" r="3.500"/></g><path fill="none" stroke="#FFD27A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M31 54L45 67L31 80M56 81H80"/><g clip-path="url(#pc3)"><path class="sheen" d="M-60 130L0 -10H26L-34 130Z"/></g></svg><div><time datetime="2025-06">June to September 2025</time><h3>Linux system administration trainee</h3><p>AR Network Nuts</p></div></li>
-      <li><svg class="pin" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="pc4"><circle cx="60" cy="60" r="50"/></clipPath></defs><g fill="#a94a2a" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round"><circle cx="60" cy="60" r="50"/></g><g stroke="#FFD27A" stroke-width="4" stroke-linecap="round"><path d="M60 19V27M31 31L36 37M89 31L84 37M20 57H27M100 57H93"/></g><path fill="#EDEBE4" d="M60 92C38 77 31 66 31 55A15 15 0 0 1 60 49A15 15 0 0 1 89 55C89 66 82 77 60 92Z"/><g clip-path="url(#pc4)"><path class="sheen" d="M-60 130L0 -10H26L-34 130Z"/></g></svg><div><time datetime="2025-06">June 2025</time><h3>Youth for Change volunteer</h3><p>CHD India</p></div></li>
-      <li><svg class="pin" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="pc5"><path d="M60 8C78 18 92 20 106 20C108 62 96 94 60 113C24 94 12 62 14 20C28 20 42 18 60 8Z"/></clipPath></defs><g fill="#4a3a78" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round"><path d="M60 8C78 18 92 20 106 20C108 62 96 94 60 113C24 94 12 62 14 20C28 20 42 18 60 8Z"/></g><path fill="#EDEBE4" d="M41 42H79C93 42 98 60 97 73C96 82 86 83 81 75L76 68H44L39 75C34 83 24 82 23 73C22 60 27 42 41 42Z"/><path stroke="#4a3a78" stroke-width="5" stroke-linecap="round" d="M43 49V61M37 55H49"/><circle cx="73" cy="59" r="3.800" fill="#C8651F"/><circle cx="82" cy="51" r="3.800" fill="#F2A93B"/><g clip-path="url(#pc5)"><path class="sheen" d="M-60 130L0 -10H26L-34 130Z"/></g></svg><div><time datetime="2025-04">April 2025</time><h3>Software engineering virtual program</h3><p>Electronic Arts, via Forage</p></div></li>
+    <div class="rp-rig">
+      <div class="deck" aria-hidden="true"><span class="lamp"></span><span class="pitch"><i></i></span></div>
+      <div class="platter" aria-hidden="true"></div>
+      <svg class="arm" viewBox="-60 -110 120 520" aria-hidden="true"><path d="M-20-40V300Q-20 330-8 352L0 400" fill="none" stroke="#03050c" stroke-opacity=".34" stroke-width="22" stroke-linecap="round"/><circle r="46" fill="#0d1629" stroke="#5673a3" stroke-width="3"/><rect x="-21" y="-104" width="42" height="50" rx="8" fill="#22335C" stroke="#5673a3" stroke-width="2"/><path d="M0-60V300Q0 326 12 346L18 358" fill="none" stroke="#8a93a8" stroke-width="13" stroke-linecap="round"/><path d="M-3-58V300" fill="none" stroke="#EDEBE4" stroke-width="4"/><path d="M5 338L37 351L22 402L-6 391Z" fill="#F2A93B" stroke="#0B1220" stroke-width="3" stroke-linejoin="round"/><circle r="24" fill="#EDEBE4"/><circle r="10" fill="#0B1220"/></svg>
+      <button class="album" type="button" aria-label="Play Best DevOps Project 2026"></button>
+      <button class="album" type="button" aria-label="Play AWS AI Practitioner"></button>
+      <button class="album" type="button" aria-label="Play AWS Cloud Practitioner"></button>
+      <button class="album" type="button" aria-label="Play Linux system administration trainee"></button>
+      <button class="album" type="button" aria-label="Play Youth for Change volunteer"></button>
+      <button class="album" type="button" aria-label="Play Software engineering virtual program"></button>
+    </div>
+    <ol class="rp-notes">
+      <li><time datetime="2026">2026</time><h3>Best DevOps Project 2026</h3><p>Department of NWC, for Mora AI</p></li>
+      <li><time datetime="2026-03">March 2026</time><h3>AWS AI Practitioner</h3><p>Amazon Web Services certification</p></li>
+      <li><time datetime="2026-03">March 2026</time><h3>AWS Cloud Practitioner</h3><p>Amazon Web Services certification</p></li>
+      <li><time datetime="2025-06">June to September 2025</time><h3>Linux system administration trainee</h3><p>AR Network Nuts</p></li>
+      <li><time datetime="2025-06">June 2025</time><h3>Youth for Change volunteer</h3><p>CHD India</p></li>
+      <li><time datetime="2025-04">April 2025</time><h3>Software engineering virtual program</h3><p>Electronic Arts, via Forage</p></li>
     </ol>
+    <div class="rp-ui"><button class="rp-prev" type="button" aria-label="Previous record"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button><span class="rp-bar" aria-hidden="true"><i></i></span><button class="rp-next" type="button" aria-label="Next record"><svg viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button><button class="rp-snd" type="button" aria-pressed="false">Sound off</button></div>
   </div>
 </section>
 

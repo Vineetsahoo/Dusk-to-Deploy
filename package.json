@@ -12,6 +12,7 @@
     "@fontsource-variable/jetbrains-mono": "^6.0.0",
     "@fontsource-variable/space-grotesk": "^6.0.0",
     "@fontsource/anton": "^6.0.0",
+    "@fontsource/covered-by-your-grace": "^6.0.0",
     "@fontsource/instrument-serif": "^6.0.0",
     "@fontsource/londrina-solid": "^6.0.0",
     "gsap": "^3.15.1",
