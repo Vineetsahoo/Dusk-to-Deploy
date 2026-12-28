@@ -1,0 +1,51 @@
+/* The arc button and the full-screen menu it unwinds into. */
+#orb { position: fixed; right: 22px; bottom: 22px; z-index: 100; width: 120px; height: 120px; border-radius: 50%; box-shadow: 0 14px 30px -10px rgba(5, 9, 18, .85); transition: scale .35s var(--spring); touch-action: manipulation; }
+#orb:active { scale: .95; } #orb:focus-visible { border-radius: 50%; } #orb.off { opacity: 0; pointer-events: none; }
+#orb svg { position: absolute; inset: 0; width: 100%; height: 100%; } #orb .arc { fill: none; } #orb .rim { fill: none; stroke: var(--amber); stroke-opacity: .7; stroke-width: 1.6; } #orb .track { fill: none; stroke: var(--ice); stroke-opacity: .13; stroke-width: 9; }
+#orb b { position: relative; font: 700 18px/1 var(--sans); letter-spacing: -.05em; color: var(--ink); display: block; translate: 0 -1px; }
+@media (hover: hover) and (pointer: fine) { #orb:hover { scale: 1.08; } }
+section:focus { outline: none; }
+
+#om { position: fixed; inset: 0; z-index: 90; visibility: hidden; overflow: hidden; overscroll-behavior: contain; touch-action: none; user-select: none; -webkit-user-select: none; --f: min(12.4svh, 11.4vw); }
+.om-arcs { position: absolute; inset: 0; width: 100%; height: 100%; } .menu-full #main { visibility: hidden; }
+.om-top, .om-foot { position: absolute; left: var(--pad); right: var(--pad); display: flex; justify-content: space-between; align-items: center; font: 600 17px/1 var(--sans); letter-spacing: -.02em; opacity: 0; transition: opacity .2s; } .om-top { top: 18px; } .om-foot { bottom: 18px; }
+.in .om-top, .in .om-foot { opacity: 1; transition: opacity .5s .35s; }
+.om-logo svg { width: 58px; fill: var(--bone); } .om-logo .s { fill: var(--amber); }
+.om-foot a, .om-close { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; transition: color .2s; } .om-foot span { display: flex; gap: 26px; } .om-foot a::before { content: '(\a0'; white-space: pre; } .om-foot a::after { content: '\a0)'; white-space: pre; } .om-foot a::before, .om-foot a::after { transition: translate .35s var(--spring); }
+@media (hover: hover) and (pointer: fine) { .om-foot a:hover, .om-close:hover { color: var(--amber); } .om-foot a:hover::before { translate: -5px 0; } .om-foot a:hover::after { translate: 5px 0; } }
+
+.om-list { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; justify-items: center; font: 700 var(--f)/.86 var(--sans); letter-spacing: -.055em; text-transform: uppercase; }
+.om-list li { position: relative; display: flex; align-items: center; will-change: transform; }
+.om-a { display: block; text-decoration: none; -webkit-user-drag: none; transition: opacity .3s; } .om-a:focus-visible { outline: none; } .in .om-a:focus-visible span { box-shadow: inset 0 -.045em var(--amber); }
+.om-a span { display: block; white-space: nowrap; overflow: hidden; padding: 0 .07em 0 .02em; }
+.om-a i { position: relative; display: inline-block; font-style: normal; translate: 0 115%; transition: translate .3s var(--out), transform .5s var(--out) calc(var(--n) * 22ms); }
+.om-list li:nth-child(even) i { translate: 0 -230%; }
+.in .om-a i, .in li:nth-child(even) .om-a i { translate: 0 0; transition: translate .85s var(--out) calc(var(--n) * 26ms + var(--r) * 45ms), transform .5s var(--out) calc(var(--n) * 22ms); }
+.om-a i::after { content: attr(data-c); position: absolute; left: 0; top: 100%; color: var(--amber); }
+.hot .on i { transform: translateY(-100%); } #om.hot:not(.in) .on i { translate: 0 -120%; } .hot li:not(.on) .om-a { opacity: .42; }
+.om-lab, .om-said { position: absolute; top: 50%; font: 400 clamp(19px, 1.62vw, 31px)/1 var(--serif); letter-spacing: 0; text-transform: none; white-space: nowrap; pointer-events: none; opacity: 0; translate: 0 -50%; transition: opacity .2s, transform .5s var(--out), color .25s; }
+.om-list .l { right: calc(100% + clamp(9px, 1.4vw, 28px)); transform: translateX(-40px); } .om-list .r { left: calc(100% + clamp(9px, 1.4vw, 28px)); transform: translateX(40px); }
+.in .om-lab, .in .om-said { opacity: 1; transform: none; transition: opacity .5s .55s, transform .8s var(--out) .55s, color .25s; } .hot .on .om-lab { color: var(--butter); }
+
+/* *( picture ) */
+.om-peek { height: .86em; opacity: 0; transition: opacity .2s; } .in .om-peek { opacity: 1; transition: opacity .4s .3s; }
+.om-star, .om-p { display: block; transition: transform .6s var(--out); } .om-p { font-size: .84em; line-height: .92; } .om-star { width: .62em; height: .86em; } .om-star svg { width: .46em; margin-top: .06em; fill: none; stroke: currentColor; stroke-width: 15; animation: spin 14s linear infinite; }
+.om-peek .a { transform: translateX(.44em); } .om-peek .z { transform: translateX(-.44em); } .hot .om-peek .a, .hot .om-peek .z { transform: none; } .om-peek .om-said { margin-left: -.42em; } .om-said { font-size: clamp(19px, 1.62vw, 31px); }
+.om-peek .r { margin-left: calc(var(--f) * -.35); transition: opacity .5s .55s, transform .8s var(--out) .55s, margin .01s; } .hot .om-peek .r { margin-left: 0; }
+.om-eye { width: 1.66em; height: .78em; margin: 0 .1em; overflow: hidden; cursor: pointer; clip-path: inset(0 .44em); transition: clip-path .6s var(--out); } .hot .om-eye { clip-path: inset(0 0); }
+.om-reel { display: block; height: 600%; line-height: 1; transition: transform .65s var(--out); } .sc { position: relative; display: grid; place-items: center; height: calc(100% / 6); overflow: hidden; } .sc > * { grid-area: 1 / 1; }
+.sc-work img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; animation: cut 2.8s infinite; } .sc-work img:nth-child(2) { animation-delay: -.7s; } .sc-work img:nth-child(3) { animation-delay: -1.4s; } .sc-work img:nth-child(4) { animation-delay: -2.1s; } @keyframes cut { 0%, 24.9% { opacity: 1; } 25%, 100% { opacity: 0; } }
+.sc-plane { background: var(--ice); } .sc-plane svg { height: 78%; overflow: visible; } .sc-about { background: var(--amber); } .sc-about img { position: absolute; left: 50%; bottom: -8%; height: 112%; width: auto; max-width: none; translate: -50% 0; }
+.sc-stack { background: var(--navy, #22335C); align-content: center; gap: .06em; } .sc-stack > div { grid-area: auto; display: flex; gap: .12em; width: max-content; justify-self: start; animation: belt 9s linear infinite; } .sc-stack > div:last-child { animation-direction: reverse; } .sc-stack svg { width: .27em; height: .27em; flex: none; fill: var(--bone); } @keyframes belt { to { transform: translateX(calc(-50% - .06em)); } }
+.sc-record { background: var(--rust); grid-auto-flow: column; justify-content: center; gap: .05em; } .sc-record canvas { grid-area: auto; width: .62em; height: .62em; } .sc-mail { background: var(--copper); } .sc-mail svg { height: 84%; overflow: visible; } .sc-mail text { font: 400 58px 'Covered By Your Grace', cursive; letter-spacing: 0; text-transform: none; fill: var(--ink); }
+
+/* leaving: the chosen word stays while the rest is pulled off both sides */
+.gone .om-list li:not(.on) > * { transition: translate .42s cubic-bezier(.6, 0, .8, .2), opacity .3s .1s; opacity: 0 !important; translate: -46vw 0; } .gone .om-list li:nth-child(even):not(.on) > * { translate: 46vw 0; } .gone .om-lab { opacity: 0 !important; transition: opacity .15s !important; } .gone .om-top, .gone .om-foot { opacity: 0; transition: opacity .2s; }
+
+@media (max-width: 899px) { #orb { width: 98px; height: 98px; right: 12px; bottom: 12px; } #orb b { font-size: 14.500px; } }
+@media (max-width: 899px) and (orientation: portrait) {
+  #om { --f: min(15.2vw, 11svh); } .om-list { line-height: .92; row-gap: .1em; } .om-lab, .om-said { font-size: clamp(15px, 4.1vw, 28px); } .om-list .l { right: calc(100% + 7px); } .om-list .r { left: calc(100% + 7px); }
+  .om-foot { font-size: 16px; } .om-foot span { gap: 18px; }
+}
+@media (max-height: 520px) { #om { --f: 11.600svh; } .om-lab, .om-said { font-size: 17px; } .om-top { top: 8px; } .om-foot { bottom: 6px; } }
+.still .om-list *, .still #om * { transition-duration: .01ms !important; transition-delay: 0s !important; }

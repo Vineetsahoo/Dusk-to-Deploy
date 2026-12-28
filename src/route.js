@@ -18,6 +18,7 @@ const T = [
   ['Prometheus', 'watch', 'Metrics', 'Mora AI', 1060, 590, siPrometheus],
   ['Grafana', 'watch', 'Dashboards', '', 800, 590, siGrafana],
 ]
+export const ICONS = T.filter((t) => t[6]).map((t) => t[6].path)
 const PATHS = [
   ['data', 'M540 190L632 98Q650 80 676 80H1090'],
   ['watch', 'M1290 400V540Q1290 590 1240 590H740'],
